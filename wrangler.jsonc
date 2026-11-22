@@ -1,9 +1,13 @@
-// Lets Cloudflare serve this folder as a static website.
+// Lets Cloudflare serve this folder as a static website on trymypuppy.com and www.trymypuppy.com.
 {
   "name": "mypuppy",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    { "pattern": "trymypuppy.com", "custom_domain": true },
+    { "pattern": "www.trymypuppy.com", "custom_domain": true }
+  ]
 }
