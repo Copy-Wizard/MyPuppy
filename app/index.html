@@ -14,7 +14,7 @@
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: one phone-width column, a quiet header with the puppy's name, cards only where a thing needs to stand apart, a bottom tab bar. */
 :root{
-  --bg:#F6F8F8; --surface:#FFFFFF; --ink:#152120; --muted:#5A6A68; --line:#E1E7E6;
+  --bg:#E6F0EB; --surface:#FFFFFF; --ink:#12211E; --muted:#51625E; --line:#D2E1DA;
   --accent:#1C6B5E; --accent-ink:#FFFFFF; --accent-soft:#E4F1EE; --warn:#B0532C; --warn-soft:#F8EAE3;
   --font-display:"Manrope",ui-sans-serif,system-ui,sans-serif;
   --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -168,7 +168,21 @@ let PH=loadPhotos()||{};
 /* ---------- accounts and cloud save (Supabase). With no settings in config.js the app runs on this device only. ---------- */
 const CFG=window.MYPUPPY_CONFIG||{};
 const cloud=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
-let user=null,pushT=null,authMode=null,authNote='';
+let user=null,pushT=null,authMode=null,authNote='',profAff=null;
+/* Affiliate: Gumroad sends visitors to trymypuppy.com/?a=<affiliate id>. Keep the id, save it to the account,
+   and add it to the checkout link so the affiliate is credited even if the buyer pays on another device. */
+const AFFKEY='mypuppy-aff';
+const affOk=v=>/^[A-Za-z0-9_-]{1,40}$/.test(v||'');
+function readAff(){
+  try{const q=new URLSearchParams(location.search),v=q.get('a')||q.get('affiliate_id');if(affOk(v))localStorage.setItem(AFFKEY,v)}catch(e){}
+  try{const v=localStorage.getItem(AFFKEY);return affOk(v)?v:null}catch(e){return null}
+}
+const aff=readAff();
+function saveAff(){
+  if(!cloud||!user||profAff||!aff)return;
+  profAff=aff;
+  cloud.from('profiles').update({affiliate_id:aff}).eq('id',user.id).then(r=>{if(r&&r.error)console.error(r.error)},e=>console.error(e));
+}
 function pushCloud(){
   if(!cloud||!user||!S.profile)return;
   clearTimeout(pushT);pushT=setTimeout(flushCloud,700);
@@ -182,8 +196,9 @@ function flushCloud(){
 async function pullCloud(){
   if(!cloud||!user)return;
   try{
-    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked').eq('id',user.id).single();
+    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked,affiliate_id').eq('id',user.id).single();
     if(error||!data)return;
+    profAff=affOk(data.affiliate_id)?data.affiliate_id:null;saveAff();
     /* take the saved copy unless this device holds newer, unsent changes */
     if(data.state&&data.state.profile&&!(S.profile&&(S.rev||0)>(data.state.rev||0))){S=Object.assign(blank(),data.state);PH=data.photos||{};pmem=PH;try{localStorage.setItem(PKEY,JSON.stringify(PH))}catch(e){}}
     delete S.pendingSignup;
@@ -433,7 +448,7 @@ function renderOb(){
   if(st===0)body=`<div class="stack-lg">
     <div class="stack"><p class="eyebrow">MyPuppy</p><h1>The first 90 days with your puppy, one day at a time.</h1>
     <p class="muted">A few short tasks a day, built for your puppy's age and your home. Track potty trips, biting and nights, and watch the progress add up.</p>
-    <p class="small muted">The first 3 days are free.</p></div>
+    <p class="small muted">The first 3 days are free. Already bought the full plan? Create your account with the email you paid with and it unlocks automatically.</p></div>
     <div class="stack"><button class="btn btn-primary btn-block" data-go="1">Set up my puppy</button>${cloud?'<button class="btn btn-block" id="go-signin">I already have an account</button>':''}</div></div>`;
   if(st===1)body=`<div class="stack"><h2>Who's joining the family?</h2>
     <label class="f">Your first name <span class="muted small">Optional</span><input id="f-owner" type="text" value="${esc(d.owner)}" autocomplete="given-name"></label>
@@ -471,9 +486,9 @@ function header(){const p=P(),d=day();return `<div class="stack">
   <div class="bar" aria-label="${d} of 90 days"><i style="width:${(d/90*100).toFixed(1)}%"></i></div>
   ${isPreview()?`<p class="small muted">Previewing Day ${d}. ${esc(p.name)} is on Day ${S.cur}. <button class="btn-ghost btn small" id="endpreview" style="padding:0;color:var(--accent)">Back to Day ${S.cur}</button></p>`:''}</div>`}
 let showPlans=false;
-function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'';return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')}
+function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'',a=profAff||aff;return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')+(a?'&a='+encodeURIComponent(a):'')}
 function paywall(){
-  const n=esc(P().name),early=!complete(S.cur),g=CFG.gumroad||{};
+  const n=esc(P().name),early=!complete(S.cur),mid=S.cur<FREE_DAYS,g=CFG.gumroad||{};
   const plan=(k,name,line,price,main)=>g[k]?`<a class="plan ${main?'main':''}" href="${esc(buyLink(g[k]))}" target="_blank" rel="noopener"><span><b>${name}</b><br><span class="small muted">${line}</span></span><span class="price">${price}</span></a>`:'';
   const plans=plan('pass','90-Day Pass','The full plan, paid once','$29',true)+plan('monthly','Monthly','Cancel any time','$9.99')+plan('lifetime','Lifetime','Includes future modules','$59');
   let buy;
@@ -482,8 +497,8 @@ function paywall(){
     <button class="btn btn-block" id="refresh-access">I've paid. Unlock my plan</button>`;
   else if(cloud)buy=`<div class="note">Paid plans open soon. We will email ${user?esc(user.email):'you'} when they do. ${n}'s progress is saved.</div>`;
   else buy=`<button class="btn btn-primary btn-block" id="unlock">Unlock for testing</button>`;
-  return `<div class="card stack" id="paywall"><p class="eyebrow">${early?'Last free day':'Free preview complete'}</p><h2>Keep going with ${n}</h2>
-  <p class="small">${early?'Today is the last free day. Upgrade now and Day 4 opens tomorrow without a break.':'You finished the 3 free days.'} The full plan has 87 more days of tasks, coach messages, trackers and weekly check-ins, ending with ${n}'s graduation certificate.</p>
+  return `<div class="card stack" id="paywall"><p class="eyebrow">${mid?'Unlock the full plan':early?'Last free day':'Free preview complete'}</p><h2>Keep going with ${n}</h2>
+  <p class="small">${mid?'You are on Day '+S.cur+' of your free trial. Unlock now and the plan carries on after Day 3 with no pause.':early?'Today is the last free day. Upgrade now and Day 4 opens tomorrow without a break.':'You finished the 3 free days.'} The full plan has 87 more days of tasks, coach messages, trackers and weekly check-ins, ending with ${n}'s graduation certificate.</p>
   ${buy}</div>`}
 function viewToday(){
   const d=day(),pv=isPreview(),t=tasksFor(d),done=S.done[d]||{},w=WEEKS[weekOf(d)-1],pt=potty(),due=checkinDue(),n=esc(P().name);
@@ -495,6 +510,7 @@ function viewToday(){
     else after=`<div class="note">Day ${d} is done. Day ${d+1} opens tomorrow.</div>`;
   }
   let trial='';
+  if(!pv&&!S.unlocked&&d<FREE_DAYS)trial=showPlans?paywall():`<div class="note row" style="justify-content:space-between"><span style="flex:1;min-width:180px">Free trial: Day ${d} of ${FREE_DAYS}. Already sure? Unlock all 90 days now for $29.</span><button class="btn" id="seeplans">Unlock now</button></div>`;
   if(!pv&&!S.unlocked&&d===FREE_DAYS&&!complete(d))trial=showPlans?paywall():`<div class="warnnote row" style="justify-content:space-between"><span style="flex:1;min-width:180px">Today is ${n}'s last free day. Upgrade now so the plan continues tomorrow without a break.</span><button class="btn" id="seeplans">See plans</button></div>`;
   return `<div class="stack-lg">${header()}
   <div class="msg"><div class="avatar" aria-hidden="true">C</div><div class="bubble"><p class="meta">Your coach · Day ${d}</p><p>${sub(coachNow())}</p></div></div>

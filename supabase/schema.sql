@@ -66,3 +66,10 @@ begin
 end $$;
 revoke all on function public.claim_purchase() from public, anon;
 grant execute on function public.claim_purchase() to authenticated;
+
+-- Affiliate tracking (added later; safe to run again)
+alter table public.profiles add column if not exists affiliate_id text;
+alter table public.purchases add column if not exists affiliate text;
+alter table public.purchases add column if not exists details jsonb;
+grant update (affiliate_id) on public.profiles to authenticated;
+create index if not exists profiles_affiliate_idx on public.profiles (affiliate_id);

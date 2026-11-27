@@ -12,6 +12,7 @@ script = script.rsplit('</script>', 1)[0]
 markup = head.split('</style>', 1)[1]
 css = head.split('<style>', 1)[1].split('</style>', 1)[0]
 
+css = css.replace("--bg:#F6F8F8; --surface:#FFFFFF; --ink:#152120; --muted:#5A6A68; --line:#E1E7E6;", "--bg:#E6F0EB; --surface:#FFFFFF; --ink:#12211E; --muted:#51625E; --line:#D2E1DA;", 1)
 css += """
 input[type=password]{font:400 15px var(--font-body);padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
 .wrap a.plan{text-decoration:none;color:inherit}
@@ -27,7 +28,21 @@ script = rep(script, "let PH=loadPhotos()||{};\n", """let PH=loadPhotos()||{};
 /* ---------- accounts and cloud save (Supabase). With no settings in config.js the app runs on this device only. ---------- */
 const CFG=window.MYPUPPY_CONFIG||{};
 const cloud=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
-let user=null,pushT=null,authMode=null,authNote='';
+let user=null,pushT=null,authMode=null,authNote='',profAff=null;
+/* Affiliate: Gumroad sends visitors to trymypuppy.com/?a=<affiliate id>. Keep the id, save it to the account,
+   and add it to the checkout link so the affiliate is credited even if the buyer pays on another device. */
+const AFFKEY='mypuppy-aff';
+const affOk=v=>/^[A-Za-z0-9_-]{1,40}$/.test(v||'');
+function readAff(){
+  try{const q=new URLSearchParams(location.search),v=q.get('a')||q.get('affiliate_id');if(affOk(v))localStorage.setItem(AFFKEY,v)}catch(e){}
+  try{const v=localStorage.getItem(AFFKEY);return affOk(v)?v:null}catch(e){return null}
+}
+const aff=readAff();
+function saveAff(){
+  if(!cloud||!user||profAff||!aff)return;
+  profAff=aff;
+  cloud.from('profiles').update({affiliate_id:aff}).eq('id',user.id).then(r=>{if(r&&r.error)console.error(r.error)},e=>console.error(e));
+}
 function pushCloud(){
   if(!cloud||!user||!S.profile)return;
   clearTimeout(pushT);pushT=setTimeout(flushCloud,700);
@@ -41,8 +56,9 @@ function flushCloud(){
 async function pullCloud(){
   if(!cloud||!user)return;
   try{
-    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked').eq('id',user.id).single();
+    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked,affiliate_id').eq('id',user.id).single();
     if(error||!data)return;
+    profAff=affOk(data.affiliate_id)?data.affiliate_id:null;saveAff();
     /* take the saved copy unless this device holds newer, unsent changes */
     if(data.state&&data.state.profile&&!(S.profile&&(S.rev||0)>(data.state.rev||0))){S=Object.assign(blank(),data.state);PH=data.photos||{};pmem=PH;try{localStorage.setItem(PKEY,JSON.stringify(PH))}catch(e){}}
     delete S.pendingSignup;
@@ -65,6 +81,7 @@ const val=id=>{const el=document.getElementById(id);return el?el.value.trim():''
 # ---------- onboarding: account step ----------
 script = rep(script, "const OB_STEPS=5;", "const obSteps=()=>cloud&&!user?6:5;")
 script = script.replace("OB_STEPS", "obSteps()")
+script = rep(script, """<p class="small muted">The first 3 days are free.</p></div>""", """<p class="small muted">The first 3 days are free. Already bought the full plan? Create your account with the email you paid with and it unlocks automatically.</p></div>""")
 script = rep(script, """<div class="stack"><button class="btn btn-primary btn-block" data-go="1">Set up my puppy</button></div></div>`;""",
              """<div class="stack"><button class="btn btn-primary btn-block" data-go="1">Set up my puppy</button>${cloud?'<button class="btn btn-block" id="go-signin">I already have an account</button>':''}</div></div>`;""")
 script = rep(script, "  const nav=st>0?", """  if(st===5)body=`<div class="stack"><h2>Save ${nm}'s plan</h2>
@@ -97,9 +114,9 @@ script = rep(script, "function grabOb(){const g=id=>{const el=document.getElemen
 # ---------- paywall ----------
 a = script.index("function paywall(){")
 b = script.index("Send me the offer</button></div>`}") + len("Send me the offer</button></div>`}")
-script = script[:a] + """function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'';return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')}
+script = script[:a] + """function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'',a=profAff||aff;return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')+(a?'&a='+encodeURIComponent(a):'')}
 function paywall(){
-  const n=esc(P().name),early=!complete(S.cur),g=CFG.gumroad||{};
+  const n=esc(P().name),early=!complete(S.cur),mid=S.cur<FREE_DAYS,g=CFG.gumroad||{};
   const plan=(k,name,line,price,main)=>g[k]?`<a class="plan ${main?'main':''}" href="${esc(buyLink(g[k]))}" target="_blank" rel="noopener"><span><b>${name}</b><br><span class="small muted">${line}</span></span><span class="price">${price}</span></a>`:'';
   const plans=plan('pass','90-Day Pass','The full plan, paid once','$29',true)+plan('monthly','Monthly','Cancel any time','$9.99')+plan('lifetime','Lifetime','Includes future modules','$59');
   let buy;
@@ -108,8 +125,8 @@ function paywall(){
     <button class="btn btn-block" id="refresh-access">I've paid. Unlock my plan</button>`;
   else if(cloud)buy=`<div class="note">Paid plans open soon. We will email ${user?esc(user.email):'you'} when they do. ${n}'s progress is saved.</div>`;
   else buy=`<button class="btn btn-primary btn-block" id="unlock">Unlock for testing</button>`;
-  return `<div class="card stack" id="paywall"><p class="eyebrow">${early?'Last free day':'Free preview complete'}</p><h2>Keep going with ${n}</h2>
-  <p class="small">${early?'Today is the last free day. Upgrade now and Day 4 opens tomorrow without a break.':'You finished the 3 free days.'} The full plan has 87 more days of tasks, coach messages, trackers and weekly check-ins, ending with ${n}'s graduation certificate.</p>
+  return `<div class="card stack" id="paywall"><p class="eyebrow">${mid?'Unlock the full plan':early?'Last free day':'Free preview complete'}</p><h2>Keep going with ${n}</h2>
+  <p class="small">${mid?'You are on Day '+S.cur+' of your free trial. Unlock now and the plan carries on after Day 3 with no pause.':early?'Today is the last free day. Upgrade now and Day 4 opens tomorrow without a break.':'You finished the 3 free days.'} The full plan has 87 more days of tasks, coach messages, trackers and weekly check-ins, ending with ${n}'s graduation certificate.</p>
   ${buy}</div>`}""" + script[b:]
 
 # ---------- help tab ----------
@@ -124,6 +141,9 @@ script = rep(script, "photos and all tracking on this device.", "photos and all 
 script = rep(script, "from Help, under Start over, or by emailing", "from Help, under Start over. To delete your account, email")
 
 # ---------- render + events ----------
+script = rep(script, "  let trial='';\n", """  let trial='';
+  if(!pv&&!S.unlocked&&d<FREE_DAYS)trial=showPlans?paywall():`<div class="note row" style="justify-content:space-between"><span style="flex:1;min-width:180px">Free trial: Day ${d} of ${FREE_DAYS}. Already sure? Unlock all 90 days now for $29.</span><button class="btn" id="seeplans">Unlock now</button></div>`;
+""")
 script = rep(script, "function render(){\n  if(!P()){renderOb();return}", "function render(){\n  if(!P()||(cloud&&!user)||authMode==='newpass'){renderOb();return}")
 script = rep(script, "  if(t.id==='finish'){grabOb();finishOb();return}", """  if(t.id==='finish'){grabOb();finishOb();return}
   if(t.id==='go-signin'){authMode='signin';authNote='';renderOb();return}

@@ -41,7 +41,7 @@ const tickAll=async p=>{const n=await p.locator('input[data-task]').count();for(
  await p.screenshot({path:'tools/shots/local-day3.png',fullPage:true});await ov(p,'local');await p.context().close();}
 
 // ---- cloud mode (mocked) ----
-for(const scheme of ['light','dark']){const p=await mk(scheme,true);await p.goto(base+'/app/index.html');
+for(const scheme of ['light','dark']){const p=await mk(scheme,true);const AFF=scheme==='dark'?'aff_1':'';await p.goto(base+'/app/index.html'+(AFF?'?a='+AFF:''));
  if(!(await p.$('#go-signin')))errs.push('cloud: no signin button');
  await onboard(p);await p.click('[data-go="5"]');
  if(!(await p.$('#signup')))errs.push('cloud: no signup step');
@@ -49,10 +49,16 @@ for(const scheme of ['light','dark']){const p=await mk(scheme,true);await p.goto
  await p.fill('#a-email','bad');await p.click('#signup');if(!(await p.$('#signup')))errs.push('cloud: bad email accepted');
  await p.fill('#a-email','ali@example.com');await p.fill('#a-pass','password1');await p.click('#signup');
  await p.waitForSelector('.daypill');let t=await txt(p);if(!t.includes('Day 1 of 90'))errs.push('cloud: no day1');
+ if(!/Already sure\? Unlock/.test(t)||!(await p.$('#seeplans')))errs.push('cloud: no buy-anytime bar on day 1');
+ await p.click('#seeplans');t=await txt(p);if(!/Day 1 of your free trial/.test(t))errs.push('cloud: no mid-trial paywall');
+ {const h=await p.getAttribute('a.plan','href');const want='https://x.gumroad.com/l/mypuppy?wanted=true&email=ali%40example.com'+(AFF?'&a='+AFF:'');if(h!==want)errs.push('cloud: day1 buy link '+h)}
+ await p.screenshot({path:`tools/shots/${scheme}-day1-unlock.png`,fullPage:true});await ov(p,'day1-unlock');
+ await p.reload();await p.waitForSelector('.daypill');
  await tickAll(p);await p.waitForTimeout(900);
  let db=await p.evaluate(()=>JSON.parse(localStorage.getItem('mockdb')));const r=db.rows['u_ali@example.com'];
  if(!r.state||r.state.profile.name!=='Max'||r.puppy_name!=='Max'||r.cur_day!==1)errs.push('cloud: not pushed '+JSON.stringify(r).slice(0,200));
  if('unlocked' in r.state)errs.push('cloud: unlocked leaked into state');
+ if((r.affiliate_id||'')!==AFF)errs.push('cloud: affiliate not saved '+r.affiliate_id);
  await p.click('[data-tab="help"]');if(await p.$('#t-next'))errs.push('cloud: test tools visible');
  if(!(await p.$('#signout')))errs.push('cloud: no signout');
  // move the saved state to day 3 complete (as if 2 days passed), then reload = pull from cloud
@@ -62,7 +68,7 @@ for(const scheme of ['light','dark']){const p=await mk(scheme,true);await p.goto
  if(!t.includes('Day 3 of 90'))errs.push('cloud: pull failed '+t.slice(0,80));
  if(!/last free day/i.test(t))errs.push('cloud: no last-day banner');
  await tickAll(p);t=await txt(p);if(!/free preview complete/i.test(t))errs.push('cloud: no paywall');
- const href=await p.getAttribute('a.plan','href');if(href!=='https://x.gumroad.com/l/mypuppy?wanted=true&email=ali%40example.com')errs.push('cloud: bad buy link '+href);
+ const href=await p.getAttribute('a.plan','href');if(href!=='https://x.gumroad.com/l/mypuppy?wanted=true&email=ali%40example.com'+(AFF?'&a='+AFF:''))errs.push('cloud: bad buy link '+href);
  if((await p.locator('a.plan').count())!==1)errs.push('cloud: plan count');
  await p.screenshot({path:`tools/shots/${scheme}-paywall.png`,fullPage:true});await ov(p,'paywall');
  await p.click('#refresh-access');await p.waitForTimeout(300);if(!/free preview complete/i.test(await txt(p)))errs.push('cloud: unlocked without paying');
@@ -80,5 +86,11 @@ for(const scheme of ['light','dark']){const p=await mk(scheme,true);await p.goto
 // ---- landing ----
 for(const [w,n] of [[400,'phone'],[1200,'desk']]){const ctx=await b.newContext({viewport:{width:w,height:900}});const p=await ctx.newPage();await p.route('**/fonts.googleapis.com/**',r=>r.abort());
  await p.goto(base+'/index.html');await ov(p,'landing-'+n);await p.screenshot({path:`tools/shots/landing-${n}.png`,fullPage:true});
- const links=await p.$$eval('a.btn',a=>a.map(x=>x.getAttribute('href')));if(!links.every(h=>h==='app/'))errs.push('landing links '+links);await ctx.close();}
+ const G='https://noumanibad.gumroad.com/l/mypuppy?wanted=true';
+ let links=await p.$$eval('a.btn',a=>a.map(x=>x.getAttribute('href')));if(!links.every(h=>h==='app/'||h===G))errs.push('landing links '+links);
+ if(links.filter(h=>h===G).length<3)errs.push('landing: too few buy links');
+ await p.goto(base+'/index.html?a=aff_9');links=await p.$$eval('a.buy',a=>a.map(x=>x.href));if(!links.length||!links.every(h=>h===G+'&a=aff_9'))errs.push('landing aff '+links);
+ await p.goto(base+'/index.html');links=await p.$$eval('a.buy',a=>a.map(x=>x.href));if(!links.every(h=>h===G+'&a=aff_9'))errs.push('landing aff not remembered');
+ await p.goto(base+'/app/index.html');if(await p.evaluate(()=>localStorage.getItem('mypuppy-aff'))!=='aff_9')errs.push('landing aff not shared with app');
+ await ctx.close();}
 console.log(errs.length?errs.join('\n'):'ALL OK');await b.close();
