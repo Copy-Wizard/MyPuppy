@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MyPuppy: stop the biting, the accidents and the 3am crying</title>
-<meta name="description" content="A 90-day daily plan for your new puppy. 3 short tasks a day, built for your puppy's age and problems, with potty, biting and night trackers. Try 3 days free or get the full plan for $29.">
+<title>MyPuppy: 90-Day Puppy Training Program | 3 Short Tasks a Day</title>
+<meta name="description" content="A 90-day puppy training program for new puppies. 3 short tasks a day, built for your puppy's age and problems, with potty, biting and night trackers. Try 3 days free or get the full plan for $29.">
 <link rel="canonical" href="https://trymypuppy.com/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -193,6 +193,15 @@ details p{padding-bottom:18px;color:var(--muted)}
 /* final */
 .final .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 .final h2 span{color:var(--ball)}
+/* guides */
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gl a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.gl a:hover{border-color:var(--green)}
+.gl b{font:700 16.5px var(--font-display);color:var(--ink)}
+.gl-more{margin-top:18px;font-weight:700;color:var(--green)}
+.fguides{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px;width:100%}
+.fguides a{color:var(--on-dark-muted);text-decoration:none}
+.fguides a:hover{color:#fff}
 /* legal + footer */
 .legal{padding-block:44px;background:var(--mint-2)}
 .legal .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -212,11 +221,12 @@ footer a{color:var(--on-dark)}
   .nums .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .links{display:none}
   .legal .cols{grid-template-columns:minmax(0,1fr)}
+  .gl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
   section{padding-block:48px}
   .hero{padding-block:36px 52px}
-  .pain,.feats,.plans,.anchor{grid-template-columns:minmax(0,1fr)}
+  .pain,.feats,.plans,.anchor,.gl{grid-template-columns:minmax(0,1fr)}
   .cta-row .btn{flex:1 1 100%}
   .stage .b1{width:110px;height:110px;right:-24px}
   .f1{left:-4px;bottom:0}
@@ -233,7 +243,7 @@ footer a{color:var(--on-dark)}
 
 <nav class="top" aria-label="Main"><div class="in">
   <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">MyPuppy</a>
-  <div class="links"><a href="#how">How it works</a><a href="#plan">The 90 days</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="/guides/">Guides</a><a href="#plan">The 90 days</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
   <div class="nav-r"><a class="btn btn-ghost-dark signin" href="app/">Sign in</a><a class="btn btn-ball" href="app/">Start free</a></div>
 </div></nav>
 
@@ -291,7 +301,7 @@ footer a{color:var(--on-dark)}
 <section class="dark"><div class="in">
   <div class="head"><p class="eyebrow" style="color:var(--ball)">Why start this week</p><h2>The first weeks shape the dog you live with for years.</h2></div>
   <div class="why">
-    <div class="c"><span class="k">The window is short</span><h3>Most open before 14 to 16 weeks</h3><p class="muted">Puppies accept new people, sounds and places most easily in their first few months. After that, new things take longer to feel safe.</p></div>
+    <div class="c"><span class="k">The window is short</span><h3>Most open before 14 to 16 weeks</h3><p class="muted">Puppies accept new people, sounds and places most easily in their first few months. After that, new things take longer to feel safe. <a href="/puppy-socialization/" style="color:var(--ball)">Puppy socialization guide</a></p></div>
     <div class="c"><span class="k">Habits form daily</span><h3>Every day teaches something</h3><p class="muted">Each accident indoors teaches that inside is fine. Each calm night teaches that the crate is safe. A plan decides which lesson sticks.</p></div>
     <div class="c"><span class="k">Short beats long</span><h3>10 minutes today beats 2 hours on Sunday</h3><p class="muted">Puppies learn in short, repeated sessions. That's why MyPuppy gives you a few small tasks every day, not a weekend course.</p></div>
   </div>
@@ -390,6 +400,13 @@ footer a{color:var(--on-dark)}
   </div>
 </div></section>
 
+<!-- GUIDES -->
+<section id="guides"><div class="in">
+  <div class="head"><p class="eyebrow" style="color:var(--green)">Free puppy training guides</p><h2>Stuck on one problem? Start here.</h2><p class="muted">Step-by-step guides for the problems new owners search for most. Same reward-based methods as the app.</p></div>
+  <div class="gl"><a href="/potty-training-puppy/"><b>How to potty train a puppy</b>Schedule by age, accidents and nights.</a><a href="/crate-training-puppy/"><b>Crate training a puppy</b>Step by step, plus crying at night.</a><a href="/stop-puppy-biting/"><b>How to stop puppy biting</b>The play-pause method for hands and feet.</a><a href="/puppy-training-schedule/"><b>Puppy training schedule</b>A daily routine, with a sample day.</a><a href="/puppy-obedience-training/"><b>Puppy obedience training</b>Sit, stay, come, leave it and leash walking.</a><a href="/puppy-socialization/"><b>Puppy socialization checklist</b>What to do before 16 weeks.</a><a href="/puppy-training-by-age/"><b>Puppy training by age</b>8 weeks to 6 months.</a><a href="/90-day-puppy-training-plan/"><b>90-day puppy training plan</b>The 13 weekly stages, week by week.</a></div>
+  <p class="gl-more"><a href="/guides/">How to train a puppy: the complete beginner's guide →</a></p>
+</div></section>
+
 <!-- FAQ -->
 <section class="light" id="faq"><div class="in">
   <div class="head center"><p class="eyebrow" style="color:var(--green)">Questions</p><h2>Before you start</h2></div>
@@ -398,7 +415,7 @@ footer a{color:var(--on-dark)}
     <details><summary>Can I unlock the full plan during my free trial?</summary><p>Yes, on any day. Tap "Unlock now" in the app. Your progress carries on and the plan continues after Day 3 with no pause.</p></details>
     <details><summary>What happens after Day 3 if I don't pay?</summary><p>The plan pauses at Day 3. Your puppy's details and progress stay saved, and you can unlock it whenever you're ready.</p></details>
     <details><summary>Which email should I pay with?</summary><p>The one you use for your MyPuppy account. That's how we match your payment to your puppy's plan.</p></details>
-    <details><summary>What age is this for?</summary><p>Puppies aged 8 to 16 weeks who have just come home. It still works for older puppies, but some early tasks will feel easy.</p></details>
+    <details><summary>What age is this for?</summary><p>Puppies aged 8 to 16 weeks who have just come home. It still works for older puppies, but some early tasks will feel easy. See <a href="/puppy-training-by-age/">puppy training by age</a>.</p></details>
     <details><summary>What training method does it use?</summary><p>Reward-based training only: treats, praise and play. No punishment, no shock or prong collars.</p></details>
     <details><summary>What if I miss a day?</summary><p>Nothing is lost. The plan only moves forward when you complete a day, and your coach picks up where you left off.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. MyPuppy runs in your phone or computer browser. Sign in and your progress is there on any device.</p></details>
@@ -424,7 +441,7 @@ footer a{color:var(--on-dark)}
 </div></section>
 </main>
 
-<footer><div class="in"><span>© MyPuppy · trymypuppy.com</span><span><a href="#terms">Terms, refunds and privacy</a> · noumanibad@gmail.com</span></div></footer>
+<footer><div class="in"><span>© MyPuppy · trymypuppy.com</span><span><a href="#terms">Terms, refunds and privacy</a> · noumanibad@gmail.com</span><nav class="fguides" aria-label="Guides"><a href="/guides/">Puppy training guide</a><a href="/potty-training-puppy/">How to potty train a puppy</a><a href="/crate-training-puppy/">Crate training a puppy</a><a href="/stop-puppy-biting/">How to stop puppy biting</a><a href="/puppy-training-schedule/">Puppy training schedule</a><a href="/puppy-obedience-training/">Puppy obedience training</a><a href="/puppy-socialization/">Puppy socialization checklist</a><a href="/puppy-training-by-age/">Puppy training by age</a><a href="/90-day-puppy-training-plan/">90-day puppy training plan</a><a href="/new-puppy-checklist/">New puppy checklist</a><a href="/puppy-behavior-problems/">Puppy behavior problems</a><a href="/online-puppy-training/">Online puppy training</a></nav></div></footer>
 
 <div class="sticky"><a class="btn btn-ball" href="app/">Start free</a><a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Buy · $29</a></div>
 

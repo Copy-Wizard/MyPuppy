@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Builds the puppy training guides from tools/guides/*.html into /<slug>/index.html.
+
+Each source file starts with a JSON block in <!--meta ... -->, then the article body.
+The body may contain <!--faq--> followed by <h3>question</h3><p>answer</p> pairs.
+
+The builder adds the internal-linking blocks that every guide shares:
+breadcrumbs, a table of contents, a mid-article and end CTA, "related guides",
+a footer listing every guide, Article/Breadcrumb/FAQ schema, and sitemap.xml.
+It also writes tools/keyword-map.csv: every keyword, the page (and section) that
+targets it, and which pages link there.
+"""
+import csv, html, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "guides"
+SITE = "https://trymypuppy.com"
+HUB = "guides"
+HOME_KW = ["puppy training program"]
+
+def load():
+    pages = {}
+    for f in sorted(SRC.glob("*.html")):
+        raw = f.read_text()
+        m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
+        if not m:
+            sys.exit(f"{f.name}: missing meta block")
+        meta = json.loads(m.group(1))
+        body = raw[m.end():].strip()
+        faq = []
+        if "<!--faq-->" in body:
+            body, faq_raw = body.split("<!--faq-->", 1)
+            faq = re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", faq_raw, re.S)
+        meta["body"], meta["faq"] = body.strip(), faq
+        meta["url"] = f"/{meta['slug']}/"
+        pages[meta["slug"]] = meta
+    return pages
+
+def strip_tags(s):
+    return re.sub(r"<[^>]+>", "", s)
+
+def toc(body):
+    items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    return "".join(f'<li><a href="#{i}">{strip_tags(t)}</a></li>' for i, t in items)
+
+def words(body):
+    return len(strip_tags(body).split())
+
+CTA_MID = """<aside class="cta-box">
+  <div><p class="cta-k">Turn this into a daily plan</p>
+  <p class="cta-t">MyPuppy gives you 3 short tasks a day for your puppy's age and problems, for 90 days.</p></div>
+  <div class="cta-b"><a class="btn btn-forest" href="/app/">Start 3 days free</a><a class="link" href="/90-day-puppy-training-plan/">See the 90-day plan</a></div>
+</aside>"""
+
+def insert_mid_cta(body):
+    hs = [m.start() for m in re.finditer(r"<h2 ", body)]
+    if len(hs) < 3:
+        return body + CTA_MID
+    return body[: hs[2]] + CTA_MID + "\n" + body[hs[2]:]
+
+def render(p, pages, order):
+    title = p["title"]
+    desc = p["description"]
+    canon = SITE + p["url"]
+    is_hub = p["slug"] == HUB
+    crumbs = [("Home", "/")]
+    if not is_hub:
+        crumbs.append(("Puppy training guide", f"/{HUB}/"))
+    crumbs.append((p["crumb"], p["url"]))
+    crumb_html = " <span>›</span> ".join(
+        f'<a href="{u}">{html.escape(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{html.escape(n)}</span>'
+        for i, (n, u) in enumerate(crumbs))
+    related = "".join(
+        f'<a class="rel" href="{pages[s]["url"]}"><span class="rel-k">{html.escape(pages[s]["eyebrow"])}</span>'
+        f'<b>{html.escape(pages[s]["card"])}</b><span>{html.escape(pages[s]["blurb"])}</span></a>'
+        for s in p["related"])
+    faq_html = ""
+    if p["faq"]:
+        faq_html = '<section class="g-faq" id="faq"><h2>Questions owners ask</h2>' + "".join(
+            f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"]) + "</section>"
+    footer_links = "".join(f'<li><a href="{pages[s]["url"]}">{html.escape(pages[s]["card"])}</a></li>' for s in order)
+    ld = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": desc,
+         "mainEntityOfPage": canon, "datePublished": p["updated"], "dateModified": p["updated"],
+         "author": {"@type": "Organization", "name": "MyPuppy", "url": SITE + "/"},
+         "publisher": {"@type": "Organization", "name": "MyPuppy", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon.svg"}},
+         "image": SITE + "/assets/gumroad-cover.png"},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
+    ]
+    if p["faq"]:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p["faq"]]})
+    ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    mins = max(3, round(words(p["body"]) / 230))
+    body = insert_mid_cta(p["body"])
+    hub_list = ""
+    import datetime
+    upd = datetime.date.fromisoformat(p["updated"]).strftime("%b %-d, %Y")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyPuppy">
+<meta property="og:url" content="{canon}">
+<meta property="og:title" content="{html.escape(p['h1'])}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{SITE}/assets/gumroad-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C3B30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/guide.css">
+{ld_html}
+</head>
+<body>
+<nav class="top" aria-label="Main"><div class="in">
+  <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">MyPuppy</a>
+  <div class="links"><a href="/{HUB}/">Guides</a><a href="/90-day-puppy-training-plan/">90-day plan</a><a href="/#pricing">Pricing</a></div>
+  <a class="btn btn-ball sm" href="/app/">Start free</a>
+</div></nav>
+<header class="g-hero"><div class="in">
+  <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
+  <p class="eyebrow">{html.escape(p['eyebrow'])}</p>
+  <h1>{p['h1']}</h1>
+  <p class="g-lede">{p['lede']}</p>
+  <p class="g-meta">Updated <time datetime="{p['updated']}">{upd}</time> · {mins} min read · Reward-based methods only</p>
+</div></header>
+<div class="in g-wrap">
+  <aside class="g-side">
+    <div class="toc"><p class="toc-h">On this page</p><ol>{toc(p['body'])}{'<li><a href="#faq">Questions owners ask</a></li>' if p['faq'] else ''}</ol></div>
+    <div class="side-cta"><p><b>Get a plan for your puppy.</b> 3 short tasks a day, built for their age and problems.</p><a class="btn btn-ball" href="/app/">Start 3 days free</a></div>
+  </aside>
+  <main class="g-main">
+    <article class="g-body">
+{body}
+    </article>
+    {faq_html}
+    {hub_list}
+    <section class="g-related"><h2>Keep reading</h2><div class="rels">{related}</div></section>
+  </main>
+</div>
+<section class="g-end"><div class="in">
+  <div><h2>Stop guessing what to train today.</h2><p>MyPuppy turns these guides into 3 short tasks a day for 90 days, matched to your puppy's age and problems. Try 3 days free, or get the full plan for $29 once.</p></div>
+  <div class="cta-row"><a class="btn btn-ball" href="/app/">Start 3 days free</a><a class="btn btn-ghost" href="/#pricing">See pricing</a></div>
+</div></section>
+<footer class="g-foot"><div class="in">
+  <div><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="26" height="26">MyPuppy</a><p>A 90-day puppy training program: daily tasks, trackers and a coach for your new puppy.</p><p class="vet">General training guidance. It does not replace your vet or a certified trainer.</p></div>
+  <div><p class="fh">Puppy training guides</p><ul>{footer_links}</ul></div>
+  <div><p class="fh">MyPuppy</p><ul><li><a href="/">Puppy training program</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#terms">Terms, refunds and privacy</a></li><li><a href="/app/">Sign in</a></li></ul></div>
+</div></footer>
+</body>
+</html>
+"""
+
+def main():
+    pages = load()
+    order = [HUB] + [s for s in sorted(pages, key=lambda s: pages[s].get("order", 99)) if s != HUB]
+    for s in order:
+        p = pages[s]
+        for r in p["related"]:
+            if r not in pages:
+                sys.exit(f"{s}: related page {r} not found")
+        out = ROOT / s / "index.html"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(render(p, pages, order))
+    # sitemap
+    urls = [SITE + "/"] + [SITE + pages[s]["url"] for s in order]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{pages.get(u[len(SITE)+1:-1], {}).get('updated', '2026-11-30')}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n")
+    # keyword map with inbound links
+    built = {"/": (ROOT / "index.html").read_text()}
+    for s in order:
+        built[pages[s]["url"]] = (ROOT / s / "index.html").read_text()
+    def inbound(target):
+        path, _, frag = target.partition("#")
+        out = []
+        for src, h in built.items():
+            if src == path:
+                continue
+            hrefs = re.findall(r'href="([^"]+)"', h)
+            hit = [x for x in hrefs if x == target or (not frag and x.split("#")[0] == path)]
+            if hit:
+                out.append(src)
+        return out
+    def body_of(h):
+        a = re.search(r'<article class="g-body">(.*?)</article>\s*(<section class="g-faq".*?</section>)?', h, re.S)
+        if a: return a.group(0)
+        g = re.search(r'<section[^>]*id="guides"[^>]*>(.*?)</section>', h, re.S)
+        return g.group(1) if g else ""
+    def contextual(target):
+        path, _, frag = target.partition("#")
+        out = []
+        for src, h in built.items():
+            if src == path: continue
+            for x in re.findall(r'href="([^"]+)"', body_of(h)):
+                if x == target or (not frag and x.split("#")[0] == path):
+                    out.append(src); break
+        return out
+    rows = []
+    for kw in HOME_KW:
+        src = contextual("/")
+        rows.append([kw, "Homepage (product)", SITE + "/", "primary", len(src), len(inbound("/")), " ".join(src)])
+    for s in order:
+        p = pages[s]
+        for kw, sec in p["keywords"].items():
+            target = p["url"] + (f"#{sec}" if sec else "")
+            src = contextual(target)
+            rows.append([kw, p["cluster"], SITE + target, "primary" if kw == p["primary"] else ("section" if sec else "secondary"), len(src), len(inbound(target)), " ".join(src)])
+    with open(ROOT / "tools" / "keyword-map.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["keyword", "cluster", "target_url", "role", "contextual_links_in", "all_links_in", "contextual_links_from"])
+        w.writerows(rows)
+    print(f"built {len(order)} guides, {len(rows)} keywords mapped")
+
+if __name__ == "__main__":
+    main()
