@@ -28,7 +28,7 @@ script = rep(script, "let PH=loadPhotos()||{};\n", """let PH=loadPhotos()||{};
 /* ---------- accounts and cloud save (Supabase). With no settings in config.js the app runs on this device only. ---------- */
 const CFG=window.MYPUPPY_CONFIG||{};
 const cloud=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
-let user=null,pushT=null,authMode=null,authNote='',profAff=null;
+let user=null,pushT=null,authMode=null,authNote='',profAff=null,profSrc=null;
 /* Affiliate: Gumroad sends visitors to trymypuppy.com/?a=<affiliate id>. Keep the id, save it to the account,
    and add it to the checkout link so the affiliate is credited even if the buyer pays on another device. */
 const AFFKEY='mypuppy-aff';
@@ -38,10 +38,16 @@ function readAff(){
   try{const v=localStorage.getItem(AFFKEY);return affOk(v)?v:null}catch(e){return null}
 }
 const aff=readAff();
+/* Source: where the visitor came from (?src= link), kept by /assets/track.js. Saved once to the account. */
+const srcOk=v=>/^[a-z0-9_.-]{1,60}$/.test(v||'');
+function readSrc(){try{const v=localStorage.getItem('mypuppy-src');return srcOk(v)?v:null}catch(e){return null}}
 function saveAff(){
-  if(!cloud||!user||profAff||!aff)return;
-  profAff=aff;
-  cloud.from('profiles').update({affiliate_id:aff}).eq('id',user.id).then(r=>{if(r&&r.error)console.error(r.error)},e=>console.error(e));
+  if(!cloud||!user)return;
+  const up={};
+  if(!profAff&&aff){profAff=aff;up.affiliate_id=aff}
+  const s=readSrc();if(!profSrc&&s){profSrc=s;up.source=s}
+  if(!Object.keys(up).length)return;
+  cloud.from('profiles').update(up).eq('id',user.id).then(r=>{if(r&&r.error)console.error(r.error)},e=>console.error(e));
 }
 function pushCloud(){
   if(!cloud||!user||!S.profile)return;
@@ -56,9 +62,9 @@ function flushCloud(){
 async function pullCloud(){
   if(!cloud||!user)return;
   try{
-    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked,affiliate_id').eq('id',user.id).single();
+    const {data,error}=await cloud.from('profiles').select('state,photos,unlocked,affiliate_id,source').eq('id',user.id).single();
     if(error||!data)return;
-    profAff=affOk(data.affiliate_id)?data.affiliate_id:null;saveAff();
+    profAff=affOk(data.affiliate_id)?data.affiliate_id:null;profSrc=srcOk(data.source)?data.source:null;saveAff();
     /* take the saved copy unless this device holds newer, unsent changes */
     if(data.state&&data.state.profile&&!(S.profile&&(S.rev||0)>(data.state.rev||0))){S=Object.assign(blank(),data.state);PH=data.photos||{};pmem=PH;try{localStorage.setItem(PKEY,JSON.stringify(PH))}catch(e){}}
     delete S.pendingSignup;
@@ -114,7 +120,7 @@ script = rep(script, "function grabOb(){const g=id=>{const el=document.getElemen
 # ---------- paywall ----------
 a = script.index("function paywall(){")
 b = script.index("Send me the offer</button></div>`}") + len("Send me the offer</button></div>`}")
-script = script[:a] + """function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'',a=profAff||aff;return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')+(a?'&a='+encodeURIComponent(a):'')}
+script = script[:a] + """function buyLink(u){const e=user&&user.email?encodeURIComponent(user.email):'',a=profAff||aff,s=profSrc||readSrc();return u+(u.includes('?')?'&':'?')+'wanted=true'+(e?'&email='+e:'')+(a?'&a='+encodeURIComponent(a):'')+(s?'&utm_source='+encodeURIComponent(s):'')}
 function paywall(){
   const n=esc(P().name),early=!complete(S.cur),mid=S.cur<FREE_DAYS,g=CFG.gumroad||{};
   const plan=(k,name,line,price,main)=>g[k]?`<a class="plan ${main?'main':''}" href="${esc(buyLink(g[k]))}" target="_blank" rel="noopener"><span><b>${name}</b><br><span class="small muted">${line}</span></span><span class="price">${price}</span></a>`:'';
@@ -154,7 +160,8 @@ script = rep(script, "  if(t.id==='finish'){grabOb();finishOb();return}", """  i
     t.disabled=true;
     cloud.auth.signUp({email:em,password:pw}).then(({data,error})=>{
       if(error){t.disabled=false;toast(error.message);return}
-      if(data.session){user=data.user;authMode=null;finishOb();refreshAccess(true)}
+      try{window.mypuppyTrack&&window.mypuppyTrack('signup')}catch(e){}
+      if(data.session){user=data.user;authMode=null;finishOb();saveAff();refreshAccess(true)}
       else{authMode='signin';authNote='Check your email to confirm your account, then sign in here.';finishOb(true)}
     },()=>{t.disabled=false;toast('Could not reach the server. Try again.')});return}
   if(t.id==='signin'){const em=val('a-email'),pw=(document.getElementById('a-pass')||{}).value||'';
@@ -206,6 +213,7 @@ body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
 <body>
 {markup.strip()}
 <script src="../config.js"></script>
+<script src="/assets/track.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {script}</script>

@@ -156,6 +156,7 @@ def render(p, pages, order):
   <div><p class="fh">Puppy training guides</p><ul>{footer_links}</ul></div>
   <div><p class="fh">MyPuppy</p><ul><li><a href="/">Puppy training program</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#terms">Terms, refunds and privacy</a></li><li><a href="/app/">Sign in</a></li></ul></div>
 </div></footer>
+<script src="/assets/track.js" defer></script>
 </body>
 </html>
 """

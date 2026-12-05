@@ -73,3 +73,32 @@ alter table public.purchases add column if not exists affiliate text;
 alter table public.purchases add column if not exists details jsonb;
 grant update (affiliate_id) on public.profiles to authenticated;
 create index if not exists profiles_affiliate_idx on public.profiles (affiliate_id);
+
+-- ---------- Site analytics (applied 2026-12-05 as site_events_tracking) ----------
+create table if not exists public.site_events (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  event text not null check (event in ('view','click_trial','click_buy','signup')),
+  path text check (char_length(path) <= 200),
+  ref_host text check (char_length(ref_host) <= 100),
+  src text check (char_length(src) <= 60),
+  utm_source text check (char_length(utm_source) <= 60),
+  utm_medium text check (char_length(utm_medium) <= 60),
+  utm_campaign text check (char_length(utm_campaign) <= 80),
+  aff text check (char_length(aff) <= 40),
+  vid text check (char_length(vid) <= 40),
+  sid text check (char_length(sid) <= 40),
+  device text check (device in ('mobile','tablet','desktop')),
+  lang text check (char_length(lang) <= 20)
+);
+alter table public.site_events enable row level security;
+create policy "anyone can log site events" on public.site_events for insert to anon, authenticated with check (true);
+revoke all on public.site_events from anon, authenticated;
+grant insert (event,path,ref_host,src,utm_source,utm_medium,utm_campaign,aff,vid,sid,device,lang) on public.site_events to anon, authenticated;
+create index if not exists site_events_created_idx on public.site_events (created_at);
+create index if not exists site_events_src_idx on public.site_events (src);
+alter table public.profiles add column if not exists source text check (char_length(source) <= 60);
+grant update (source) on public.profiles to authenticated;
+-- RLS written so auth.uid() runs once per query (applied as profiles_policies_initplan)
+alter policy "read own profile" on public.profiles using ((select auth.uid()) = id);
+alter policy "update own profile" on public.profiles using ((select auth.uid()) = id) with check ((select auth.uid()) = id);

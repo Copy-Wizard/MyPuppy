@@ -6,3 +6,4 @@ tools
 supabase
 node_modules
 .nojekyll
+.github
