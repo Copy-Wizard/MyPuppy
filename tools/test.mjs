@@ -16,10 +16,12 @@ async function mk(scheme,cloud){
   const ctx=await b.newContext({viewport:{width:400,height:820},colorScheme:scheme});
   const p=await ctx.newPage();
   p.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed to load/.test(m.text()))errs.push('console: '+m.text())});p.on('pageerror',e=>errs.push('PAGEERR '+e.message));
-  await p.route('**/supabase.js',r=>cloud?r.fulfill({contentType:'text/javascript',body:MOCK}):r.abort());
+  // The real library is pinned with an integrity hash, so the mock goes in before the page loads instead.
+  if(cloud)await p.addInitScript(MOCK);
+  await p.route('**/supabase.js',r=>r.abort());
   await p.route('**/fonts.googleapis.com/**',r=>r.abort());
   if(!cloud)await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.MYPUPPY_CONFIG={}'}));
-  if(cloud)await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.MYPUPPY_CONFIG={supabaseUrl:"https://x.supabase.co",supabaseAnonKey:"k",gumroad:{pass:"https://x.gumroad.com/l/mypuppy",lifetime:"",monthly:""}}'}));
+  if(cloud)await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.MYPUPPY_CONFIG={supabaseUrl:"https://x.supabase.co",supabaseAnonKey:"k",gumroad:{pass:"https://x.gumroad.com/l/mypuppy"}}'}));
   return p;
 }
 const txt=p=>p.innerText('#app');

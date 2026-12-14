@@ -2,10 +2,13 @@
 :root{
   --forest:#0C3B30;--forest-2:#134A3D;--green:#1C6B5E;--mint:#DCEDE4;--mint-2:#EDF6F1;
   --ball:#D9F25B;--ink:#0E211C;--muted:#4A5E58;--on-dark:#E8F3EE;--on-dark-muted:#A9C7BC;--line:#C5DDD2;
-  --font-display:"Manrope",ui-sans-serif,system-ui,sans-serif;
-  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Manrope","Manrope Fallback",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Inter","Inter Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --paws:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='.045'%3E%3Cg transform='translate(18 20) rotate(-18)'%3E%3Cellipse cx='12' cy='17' rx='7' ry='6'/%3E%3Ccircle cx='4' cy='8' r='3'/%3E%3Ccircle cx='10' cy='3' r='3'/%3E%3Ccircle cx='17' cy='3' r='3'/%3E%3Ccircle cx='22' cy='9' r='3'/%3E%3C/g%3E%3Cg transform='translate(74 72) rotate(16)'%3E%3Cellipse cx='12' cy='17' rx='7' ry='6'/%3E%3Ccircle cx='4' cy='8' r='3'/%3E%3Ccircle cx='10' cy='3' r='3'/%3E%3Ccircle cx='17' cy='3' r='3'/%3E%3Ccircle cx='22' cy='9' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
+/* Fallback fonts sized like Manrope and Inter, so text doesn't jump when the web fonts arrive. */
+@font-face{font-family:"Manrope Fallback";src:local("Arial");ascent-override:102.64%;descent-override:28.89%;line-gap-override:0%;size-adjust:103.76%}
+@font-face{font-family:"Inter Fallback";src:local("Arial");ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%;size-adjust:107.40%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

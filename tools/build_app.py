@@ -124,7 +124,7 @@ script = script[:a] + """function buyLink(u){const e=user&&user.email?encodeURIC
 function paywall(){
   const n=esc(P().name),early=!complete(S.cur),mid=S.cur<FREE_DAYS,g=CFG.gumroad||{};
   const plan=(k,name,line,price,main)=>g[k]?`<a class="plan ${main?'main':''}" href="${esc(buyLink(g[k]))}" target="_blank" rel="noopener"><span><b>${name}</b><br><span class="small muted">${line}</span></span><span class="price">${price}</span></a>`:'';
-  const plans=plan('pass','90-Day Pass','The full plan, paid once','$29',true)+plan('monthly','Monthly','Cancel any time','$9.99')+plan('lifetime','Lifetime','Includes future modules','$59');
+  const plans=plan('pass','90-Day Pass','The full plan, paid once','$29',true);
   let buy;
   if(plans)buy=`<div class="plans">${plans}</div>
     <p class="small muted">Checkout opens on Gumroad. Use the same email as your MyPuppy account${user?' ('+esc(user.email)+')':''}. 7-day refund.</p>
@@ -214,7 +214,7 @@ body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}
 {markup.strip()}
 <script src="../config.js"></script>
 <script src="/assets/track.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 {script}</script>
 </body>

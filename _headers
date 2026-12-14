@@ -1,0 +1,16 @@
+# Security headers for every page. Cloudflare reads this file; it is not served.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://uirjizztbzorkxychwfb.supabase.co wss://uirjizztbzorkxychwfb.supabase.co https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
+# The app holds account details: keep it out of search results.
+/app/*
+  X-Robots-Tag: noindex
+
+# The worker's own address shows the same site: keep it out of search results.
+https://mypuppy.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
