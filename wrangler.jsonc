@@ -1,10 +1,16 @@
-// Lets Cloudflare serve this folder as a static website on trymypuppy.com and www.trymypuppy.com.
+// Serves this folder as a static website on trymypuppy.com and www.trymypuppy.com.
+// worker.js runs first on every request: it 301-redirects www to the bare domain
+// and makes the asset server's slash redirects permanent. Everything else is
+// served straight from the static files, with the headers in _headers.
 {
   "name": "mypuppy",
   "compatibility_date": "2026-01-01",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "trymypuppy.com", "custom_domain": true },

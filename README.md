@@ -6,7 +6,7 @@ trymypuppy.com: the sales page, 12 puppy training guides and the MyPuppy app.
 
 | Part | Where |
 |---|---|
-| Hosting | Cloudflare Workers (worker `mypuppy`). Every push to `main` on GitHub deploys automatically. |
+| Hosting | Cloudflare Workers (worker `mypuppy`, `worker.js` in front of the static files). Every push to `main` on GitHub deploys automatically. |
 | Accounts and saved progress | Supabase project `uirjizztbzorkxychwfb` |
 | Checkout | Gumroad, product `mypuppy` ($29). Gumroad's ping calls the `gumroad-ping` function, which unlocks the buyer's account. |
 | Sign-in emails | Supabase Auth, sent through Resend from no-reply@trymypuppy.com |
@@ -17,7 +17,10 @@ trymypuppy.com: the sales page, 12 puppy training guides and the MyPuppy app.
 
 | File | What it is |
 |---|---|
-| `index.html` | Sales page |
+| `index.html` | Sales page (also holds the Organization, WebSite and WebApplication schema) |
+| `worker.js` | Runs before the static files: 301-redirects www to trymypuppy.com and makes slash redirects permanent |
+| `favicon.ico`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | Icons, rendered from `assets/icon.svg` |
+| `llms.txt` | Plain-text map of the site for AI assistants |
 | `<guide>/index.html` | Guide pages, built from `tools/guides/*.html` by `tools/build_guides.py` |
 | `app/index.html` | The app, built from `tools/prototype.html` by `tools/build_app.py` |
 | `config.js` | Supabase address and public key, Gumroad link |

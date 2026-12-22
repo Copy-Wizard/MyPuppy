@@ -84,7 +84,7 @@ def render(p, pages, order):
         {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": desc,
          "mainEntityOfPage": canon, "datePublished": p["updated"], "dateModified": p["updated"],
          "author": {"@type": "Organization", "name": "MyPuppy", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "name": "MyPuppy", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon.svg"}},
+         "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png", "width": 512, "height": 512}},
          "image": SITE + "/assets/gumroad-cover.png"},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
@@ -106,7 +106,9 @@ def render(p, pages, order):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MyPuppy">
 <meta property="og:url" content="{canon}">

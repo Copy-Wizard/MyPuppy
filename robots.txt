@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: /app/
 Sitemap: https://trymypuppy.com/sitemap.xml

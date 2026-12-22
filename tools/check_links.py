@@ -22,7 +22,9 @@ for u, f in pages.items():
         if path.startswith(("/app/", "/assets/")):
             if not (ROOT / path.lstrip("/")).exists() and not (ROOT / path.lstrip("/") / "index.html").exists(): errs.append(f"{u}: broken {href}")
             continue
-        if path not in pages: errs.append(f"{u}: broken {href}"); continue
+        if path not in pages:
+            if "." in path.rsplit("/", 1)[-1] and (ROOT / path.lstrip("/")).is_file(): continue  # root file, e.g. /favicon.ico
+            errs.append(f"{u}: broken {href}"); continue
         if frag and frag not in ids[path]: errs.append(f"{u}: missing anchor {href}")
         if path != u: inbound[path].add(u)
 for u, src in inbound.items():
