@@ -99,6 +99,11 @@ def render(p, pages, order):
     if p["faq"]:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p["faq"]]})
+    sources_html = ""
+    if p.get("sources"):
+        sources_html = ('<section class="g-sources" id="sources"><h2>Sources and further reading</h2><ul>' + "".join(
+            f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(n)}</a></li>' for n, u in p["sources"]) + "</ul></section>")
+        ld[0]["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in p["sources"]]
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     mins = max(3, round(words(p["body"]) / 230))
     body = insert_mid_cta(p["body"])
@@ -156,6 +161,7 @@ def render(p, pages, order):
 {body}
     </article>
     {faq_html}
+    {sources_html}
     {hub_list}
     <section class="g-related"><h2>Keep reading</h2><div class="rels">{related}</div></section>
   </main>
