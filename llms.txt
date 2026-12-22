@@ -19,3 +19,4 @@
 
 ## Product
 - [MyPuppy home and pricing](https://trymypuppy.com/)
+- [About MyPuppy](https://trymypuppy.com/about/): what we teach, our sources and how we keep guides accurate

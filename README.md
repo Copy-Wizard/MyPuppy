@@ -21,6 +21,8 @@ trymypuppy.com: the sales page, 12 puppy training guides and the MyPuppy app.
 | `worker.js` | Runs before the static files: 301-redirects www to trymypuppy.com and makes slash redirects permanent |
 | `favicon.ico`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | Icons, rendered from `assets/icon.svg` |
 | `llms.txt` | Plain-text map of the site for AI assistants |
+| `tools/about.html` | Source for /about/ (built by `build_guides.py`); guide bylines link to it |
+| `tools/make_og_images.js` | Makes the social card images in `assets/og/` |
 | `<guide>/index.html` | Guide pages, built from `tools/guides/*.html` by `tools/build_guides.py` |
 | `app/index.html` | The app, built from `tools/prototype.html` by `tools/build_app.py` |
 | `config.js` | Supabase address and public key, Gumroad link |

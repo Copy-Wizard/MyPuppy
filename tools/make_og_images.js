@@ -12,9 +12,10 @@ const icon = fs.readFileSync(path.join(root, "assets", "icon.svg"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const cards = [{ slug: "home", eyebrow: "Puppy training app", title: "Get your puppy trained in 90 days, 3 short tasks a day" }];
-for (const f of fs.readdirSync(path.join(root, "tools", "guides")).sort()) {
+const sources = fs.readdirSync(path.join(root, "tools", "guides")).sort().map((f) => path.join("guides", f)).concat(["about.html"]);
+for (const f of sources) {
   if (!f.endsWith(".html")) continue;
-  const raw = fs.readFileSync(path.join(root, "tools", "guides", f), "utf8");
+  const raw = fs.readFileSync(path.join(root, "tools", f), "utf8");
   const m = raw.match(/<!--meta\s*(\{[\s\S]*?\})\s*-->/);
   if (!m) continue;
   const meta = JSON.parse(m[1]);

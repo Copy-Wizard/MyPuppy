@@ -26,9 +26,9 @@ def og_image(p):
         return SITE + "/assets/og/" + p["slug"] + ".png"
     return SITE + "/assets/gumroad-cover.png"
 
-def load():
+def load(files=None):
     pages = {}
-    for f in sorted(SRC.glob("*.html")):
+    for f in (files or sorted(SRC.glob("*.html"))):
         raw = f.read_text()
         m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
         if not m:
@@ -72,7 +72,8 @@ def render(p, pages, order):
     canon = SITE + p["url"]
     is_hub = p["slug"] == HUB
     crumbs = [("Home", "/")]
-    if not is_hub:
+    is_about = p.get("kind") == "about"
+    if not is_hub and not is_about:
         crumbs.append(("Puppy training guide", f"/{HUB}/"))
     crumbs.append((p["crumb"], p["url"]))
     crumb_html = " <span>›</span> ".join(
@@ -90,8 +91,8 @@ def render(p, pages, order):
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": desc,
          "mainEntityOfPage": canon, "datePublished": p["updated"], "dateModified": p["updated"],
-         "author": {"@type": "Organization", "name": "MyPuppy", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png", "width": 512, "height": 512}},
+         "author": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/about/"},
+         "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/", "publishingPrinciples": SITE + "/about/#standards", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png", "width": 512, "height": 512}},
          "image": {"@type": "ImageObject", "url": og_image(p), "width": 1200, "height": 630}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
@@ -100,13 +101,17 @@ def render(p, pages, order):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in p["faq"]]})
     sources_html = ""
+    if is_about:
+        ld[0] = {"@context": "https://schema.org", "@type": "AboutPage", "name": p["h1"], "description": desc, "url": canon,
+                 "dateModified": p["updated"], "about": {"@id": SITE + "/#organization"},
+                 "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/"}}
     if p.get("sources"):
         sources_html = ('<section class="g-sources" id="sources"><h2>Sources and further reading</h2><ul>' + "".join(
             f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(n)}</a></li>' for n, u in p["sources"]) + "</ul></section>")
         ld[0]["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in p["sources"]]
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     mins = max(3, round(words(p["body"]) / 230))
-    body = insert_mid_cta(p["body"])
+    body = p["body"] if is_about else insert_mid_cta(p["body"])
     hub_list = ""
     import datetime
     upd = datetime.date.fromisoformat(p["updated"]).strftime("%b %-d, %Y")
@@ -149,7 +154,7 @@ def render(p, pages, order):
   <p class="eyebrow">{html.escape(p['eyebrow'])}</p>
   <h1>{p['h1']}</h1>
   <p class="g-lede">{p['lede']}</p>
-  <p class="g-meta">Updated <time datetime="{p['updated']}">{upd}</time> · {mins} min read · Reward-based methods only</p>
+  <p class="g-meta">{'Updated' if is_about else 'By <a href="/about/">the MyPuppy team</a> · Updated'} <time datetime="{p['updated']}">{upd}</time>{'' if is_about else f' · {mins} min read · <a href="/about/#methods">Reward-based methods only</a>'}</p>
 </div></header>
 <div class="in g-wrap">
   <aside class="g-side">
@@ -173,7 +178,7 @@ def render(p, pages, order):
 <footer class="g-foot"><div class="in">
   <div><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="26" height="26">MyPuppy</a><p>A 90-day puppy training program: daily tasks, trackers and a coach for your new puppy.</p><p class="vet">General training guidance. It does not replace your vet or a certified trainer.</p></div>
   <div><p class="fh">Puppy training guides</p><ul>{footer_links}</ul></div>
-  <div><p class="fh">MyPuppy</p><ul><li><a href="/">Puppy training program</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#terms">Terms, refunds and privacy</a></li><li><a href="/app/">Sign in</a></li></ul></div>
+  <div><p class="fh">MyPuppy</p><ul><li><a href="/">Puppy training program</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/about/">About MyPuppy</a></li><li><a href="/#terms">Terms, refunds and privacy</a></li><li><a href="/app/">Sign in</a></li></ul></div>
 </div></footer>
 <script src="/assets/track.js" defer></script>
 </body>
@@ -191,10 +196,14 @@ def main():
         out = ROOT / s / "index.html"
         out.parent.mkdir(exist_ok=True)
         out.write_text(render(p, pages, order))
+    about = load([ROOT / "tools" / "about.html"])["about"]
+    (ROOT / "about").mkdir(exist_ok=True)
+    (ROOT / "about" / "index.html").write_text(render(about, pages, order))
     # sitemap
-    urls = [SITE + "/"] + [SITE + pages[s]["url"] for s in order]
+    dated = {**pages, "about": about}
+    urls = [SITE + "/"] + [SITE + pages[s]["url"] for s in order] + [SITE + "/about/"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><lastmod>{pages.get(u[len(SITE)+1:-1], {}).get('updated', '2026-11-30')}</lastmod></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{dated.get(u[len(SITE)+1:-1], {}).get('updated', '2026-11-30')}</lastmod></url>\n" for u in urls)
         + "</urlset>\n")
     # keyword map with inbound links
     built = {"/": (ROOT / "index.html").read_text()}
