@@ -126,3 +126,26 @@ details p{margin:0 0 16px;color:var(--muted)}
   .g-body{padding:24px 18px;border-radius:18px}
   .g-end .btn{flex:1 1 100%}
 }
+
+/* Printing: keep the article, drop navigation and calls to action. */
+.print-btn{margin:0 0 22px}
+.fill td{height:34px}
+@media print{
+  nav.top,.g-side,.cta-box,.g-related,.g-end,.g-foot,.print-btn,.crumbs,.no-print{display:none!important}
+  body,.g-hero,.g-wrap{background:#fff!important;color:#000!important}
+  .g-hero{padding:0 0 8px!important}
+  .g-hero h1,.g-hero .eyebrow,.g-lede,.g-lede b,.g-meta{color:#000!important}
+  .g-hero h1{font-size:24pt!important;margin:0 0 6px!important}
+  .g-lede{font-size:11pt!important}
+  .g-faq,.g-meta,.g-hero .eyebrow{display:none!important}
+  .g-body h2{margin-top:14px!important}
+  .tbl td,.tbl th{padding-top:5px!important;padding-bottom:5px!important}
+  .g-wrap{display:block!important;padding:0!important}
+  .g-main,.g-body{box-shadow:none!important;border:0!important;padding:0!important}
+  .tbl{overflow:visible;border-color:#999}
+  tr,h2,h3{break-inside:avoid}
+  h2{break-after:avoid}
+  .sheet{break-before:page}
+  .keep{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}

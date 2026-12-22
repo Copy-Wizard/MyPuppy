@@ -19,6 +19,13 @@ SITE = "https://trymypuppy.com"
 HUB = "guides"
 HOME_KW = ["puppy training program"]
 
+
+def og_image(p):
+    """Social card made by tools/make_og_images.js, or the shared cover if it is missing."""
+    if (ROOT / "assets" / "og" / (p["slug"] + ".png")).exists():
+        return SITE + "/assets/og/" + p["slug"] + ".png"
+    return SITE + "/assets/gumroad-cover.png"
+
 def load():
     pages = {}
     for f in sorted(SRC.glob("*.html")):
@@ -85,7 +92,7 @@ def render(p, pages, order):
          "mainEntityOfPage": canon, "datePublished": p["updated"], "dateModified": p["updated"],
          "author": {"@type": "Organization", "name": "MyPuppy", "url": SITE + "/"},
          "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyPuppy", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png", "width": 512, "height": 512}},
-         "image": SITE + "/assets/gumroad-cover.png"},
+         "image": {"@type": "ImageObject", "url": og_image(p), "width": 1200, "height": 630}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
     ]
@@ -114,8 +121,12 @@ def render(p, pages, order):
 <meta property="og:url" content="{canon}">
 <meta property="og:title" content="{html.escape(p['h1'])}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{SITE}/assets/gumroad-cover.png">
+<meta property="og:image" content="{og_image(p)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(p['h1'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image(p)}">
 <meta name="theme-color" content="#0C3B30">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
