@@ -141,6 +141,7 @@ def render(p, pages, order):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/guide.css">
+<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/app/*"}}}}]}},"eagerness":"moderate"}}]}}</script>
 {ld_html}
 </head>
 <body>
@@ -185,6 +186,32 @@ def render(p, pages, order):
 </html>
 """
 
+def to_text(h):
+    """Rough HTML to Markdown for llms-full.txt."""
+    h = re.sub(r"<aside.*?</aside>", "", h, flags=re.S)
+    h = re.sub(r"<h2[^>]*>(.*?)</h2>", lambda m: "\n## " + strip_tags(m.group(1)) + "\n", h, flags=re.S)
+    h = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda m: "\n### " + strip_tags(m.group(1)) + "\n", h, flags=re.S)
+    h = re.sub(r"<tr>(.*?)</tr>", lambda m: "| " + " | ".join(strip_tags(c).strip() for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", m.group(1), re.S)) + " |\n", h, flags=re.S)
+    h = re.sub(r"<li>(.*?)</li>", lambda m: "- " + m.group(1).strip() + "\n", h, flags=re.S)
+    h = re.sub(r'<a href="(/[^"]*)"[^>]*>(.*?)</a>', lambda m: f"{m.group(2)} ({SITE}{m.group(1)})", h, flags=re.S)
+    h = re.sub(r"</p>|<br ?/?>", "\n", h)
+    t = html.unescape(strip_tags(h))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(l.strip() for l in t.splitlines())).strip()
+
+def write_llms_full(pages, order):
+    out = ["# MyPuppy puppy training guides (full text)", "",
+           "> Free, reward-based puppy training guides from MyPuppy (https://trymypuppy.com/). "
+           "General guidance only; it does not replace your vet or a qualified trainer.", ""]
+    for s in order:
+        p = pages[s]
+        out += [f"# {strip_tags(p['h1'])}", f"URL: {SITE}{p['url']}", f"Updated: {p['updated']}", "", to_text(p["body"]), ""]
+        if p["faq"]:
+            out.append("## Questions owners ask")
+            for q, a in p["faq"]:
+                out += [f"### {strip_tags(q)}", to_text(a), ""]
+        out.append("")
+    (ROOT / "llms-full.txt").write_text("\n".join(out).strip() + "\n")
+
 def main():
     pages = load()
     order = [HUB] + [s for s in sorted(pages, key=lambda s: pages[s].get("order", 99)) if s != HUB]
@@ -199,6 +226,7 @@ def main():
     about = load([ROOT / "tools" / "about.html"])["about"]
     (ROOT / "about").mkdir(exist_ok=True)
     (ROOT / "about" / "index.html").write_text(render(about, pages, order))
+    write_llms_full(pages, order)
     # sitemap
     dated = {**pages, "about": about}
     urls = [SITE + "/"] + [SITE + pages[s]["url"] for s in order] + [SITE + "/about/"]
