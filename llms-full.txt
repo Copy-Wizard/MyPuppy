@@ -114,7 +114,7 @@ For specific problems, see puppy behavior problems (https://trymypuppy.com/puppy
 
 ## How to raise a well-behaved puppy
 
-A well-behaved adult dog comes from three things in the first months: a predictable routine, lots of calm new experiences, and rewards for good choices. If you want those steps laid out for you each day, that is what a puppy training program like MyPuppy (https://trymypuppy.com/) does. Training is one part of puppy care. Sleep, food, vet visits and play are the others. If you are bringing a puppy home soon, start with the first week with a new puppy (https://trymypuppy.com/new-puppy-checklist/#first-week).
+A well-behaved adult dog comes from three things in the first months: a predictable routine, lots of calm new experiences, and rewards for good choices. If you want help practising them a few minutes a day, that is what a puppy training program like MyPuppy (https://trymypuppy.com/) does. Training is one part of puppy care. Sleep, food, vet visits and play are the others. If you are bringing a puppy home soon, start with the first week with a new puppy (https://trymypuppy.com/new-puppy-checklist/#first-week).
 
 ## Every puppy training guide
 
@@ -188,7 +188,7 @@ It also covers the socialisation window, which closes at around 14 to 16 weeks. 
 
 ## The 13-week puppy training plan
 
-This is the same structure MyPuppy uses. Ages assume your puppy came home at about 8 weeks.
+Ages assume your puppy came home at about 8 weeks.
 
 | Week | Focus | What to practise |
 
@@ -298,8 +298,8 @@ Start at week 1 anyway. Older puppies move through the early stages faster. See 
 ### How much time does the plan take each day?
 About 10 to 15 minutes of training, split into short sessions, plus the potty trips and naps your puppy needs anyway.
 
-### Is there an app that follows this plan?
-Yes, and what to look for in a puppy training app (https://trymypuppy.com/online-puppy-training/#apps) applies to it too. MyPuppy gives you each day's tasks, a coach message and potty, biting and night trackers. The first 3 days are free. See how the MyPuppy puppy training program works (https://trymypuppy.com/).
+### Is there an app that helps with this plan?
+Yes, and what to look for in a puppy training app (https://trymypuppy.com/online-puppy-training/#apps) applies to it too. MyPuppy covers the hard parts of these weeks, such as biting, potty, the crate and nights, in short rounds you play with your puppy. The first 3 training days are free. See how the MyPuppy puppy training program works (https://trymypuppy.com/).
 
 
 # Puppy training schedule: a daily routine that works
@@ -1234,7 +1234,7 @@ Plus always: straight after waking, 5 to 15 minutes after eating or drinking, du
 
 ## Puppy potty training chart
 
-For the first 2 weeks, write down every trip. Copy this layout into a notebook, print the printable potty log (https://trymypuppy.com/printable-puppy-schedule/#potty-log), or use the potty tracker in MyPuppy.
+For the first 2 weeks, write down every trip. Copy this layout into a notebook, print the printable potty log (https://trymypuppy.com/printable-puppy-schedule/#potty-log), or use the potty clock in MyPuppy (https://trymypuppy.com/app/?g=puddle).
 
 | Time | Pee outside | Poop outside | Accident inside | Note |
 
@@ -2510,7 +2510,7 @@ The best puppy training app is the one you open every day. Useful features:
 
 - Clear pricing: subscription and membership models charge every week, month or year; one-time pricing doesn't
 
-MyPuppy is our app, so judge it by the same list. It gives you 3 short tasks a day plus 1 for your puppy's biggest problem, a daily coach message, and potty, biting and night trackers, across a 13-week program (https://trymypuppy.com/90-day-puppy-training-plan/). It works in your phone browser, uses rewards only, costs $29 once (no subscription) with a 7-day refund, and the first 3 days are free. See the MyPuppy puppy training program (https://trymypuppy.com/).
+MyPuppy is our app, so judge it by the same list. It turns six common problems, from biting to crying at night, into short rounds you play with your puppy, with a potty clock, a crate timer and quick help when things go wrong. It doesn't include live classes or a personal trainer. It works in your phone browser, uses rewards only, costs $29 once (no subscription) with a 7-day refund, and the first 3 training days are free. See the MyPuppy puppy training program (https://trymypuppy.com/).
 
 ## Online classes vs in-person puppy classes
 
@@ -2533,4 +2533,4 @@ It ranges from free guides, to one-time courses and apps, to subscriptions, grou
 For most puppies, no. See a vet or certified behaviour professional for aggression, severe fear, panic when alone, or problems that aren't improving.
 
 ### What is the best free app for puppy training?
-Several training apps have free tiers with basic command and trick lessons, and free videos cover single commands well. What free options rarely give you is a day-by-day plan for your puppy's age and problems. MyPuppy's first 3 days are free, with no card needed.
+Several training apps have free tiers with basic command and trick lessons, and free videos cover single commands well. What free options rarely give you is a day-by-day plan for your puppy's age and problems. MyPuppy's first round needs no account and the first 3 training days are free, with no card needed.

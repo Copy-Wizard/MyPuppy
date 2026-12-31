@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MyPuppy: Puppy Training App with a 90-Day Daily Plan</title>
-<meta name="description" content="Puppy training app for the first 90 days: 3 short tasks a day for biting, potty accidents and crying at night. Try 3 days free, or $29 once.">
+<title>MyPuppy: Puppy Training App That Makes Practice Fun</title>
+<meta name="description" content="Puppy training program in short, playful rounds. Tame biting, potty accidents, crate crying and more, a few minutes a day. 3 days free, then $29 once.">
 <link rel="canonical" href="https://trymypuppy.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyPuppy">
 <meta property="og:url" content="https://trymypuppy.com/">
-<meta property="og:title" content="MyPuppy: your puppy's first 90 days, one day at a time">
-<meta property="og:description" content="3 short tasks a day for biting, potty accidents and crying at night. Try 3 days free.">
+<meta property="og:title" content="Tame your puppy's worst habit, a few minutes a day">
+<meta property="og:description" content="Short, playful training rounds for biting, potty accidents, crate crying and more. Try 3 days free.">
 <meta property="og:image" content="https://trymypuppy.com/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MyPuppy: get your puppy trained in 90 days, 3 short tasks a day">
+<meta property="og:image:alt" content="MyPuppy: tame your puppy's worst habit, a few minutes a day">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trymypuppy.com/assets/og/home.png">
 <meta name="theme-color" content="#0C3B30">
@@ -72,9 +72,7 @@ section{padding-block:64px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;list-style:none;margin:0;padding:0}
 .ticks li{display:flex;align-items:center;gap:7px}
 .ticks li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--ball) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%230C3B30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-/* top strip + nav */
-.strip{background:var(--ball);color:var(--ball-ink);font:600 14px var(--font-body);text-align:center;padding:9px 16px}
-.strip a{font-weight:700}
+/* nav */
 nav.top{background:var(--forest);color:var(--on-dark);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08)}
 nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:10px;font:800 21px var(--font-display);text-decoration:none;color:#fff}
@@ -85,91 +83,52 @@ nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16
 .nav-r{display:flex;gap:10px;align-items:center}
 .nav-r .btn{padding:9px 14px;font-size:14px;border-radius:11px}
 /* hero */
-.hero{padding-block:56px 72px;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center}
+.hero{padding-block:52px 64px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:48px;align-items:center}
 .hero .copy{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-.hero .eyebrow{color:var(--ball)}
 .hero h1 em{font-style:normal;color:var(--ball)}
 .hero .lead{font-size:19px;color:var(--on-dark-muted);max-width:33em}
-.hero .lead b{color:#fff;font-weight:600}
-.stage{position:relative;display:flex;justify-content:center;padding:18px 10px}
-.ballshape{position:absolute;border-radius:50%;background:var(--ball)}
-.ballshape::after{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid rgba(12,59,48,.25);border-color:rgba(12,59,48,.25) transparent rgba(12,59,48,.25) transparent;transform:rotate(30deg)}
-.stage .b1{width:150px;height:150px;right:-30px;top:-10px}
-.stage .b2{width:54px;height:54px;left:6px;bottom:30px}
-/* phone */
-.phone{position:relative;z-index:1;width:100%;max-width:340px;background:var(--mint-2);color:var(--ink);border-radius:34px;padding:12px;border:8px solid #071F19;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.screen{background:#E6F0EB;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:11px;font-size:13.5px;line-height:1.45}
-.screen .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.screen .wk{font:700 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.screen .name{font:800 25px var(--font-display);line-height:1.1}
-.pill{font:700 11.5px var(--font-display);background:#fff;border-radius:999px;padding:5px 10px;white-space:nowrap}
-.bar{height:6px;border-radius:3px;background:#C9DCD3;overflow:hidden}.bar i{display:block;height:100%;width:13%;background:var(--green)}
-.coach{display:flex;gap:8px;align-items:flex-start}
-.av{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 11px var(--font-display)}
-.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:9px 11px}
-.bubble .meta{font-size:11px;color:var(--muted)}
-.tasks{background:#fff;border-radius:14px;padding:4px 12px}
-.task{display:grid;grid-template-columns:18px 1fr;gap:9px;padding:9px 0;border-top:1px solid #E1ECE6}
-.task:first-child{border-top:0}
-.box{width:17px;height:17px;border-radius:5px;border:1.6px solid #B9CFC5;margin-top:2px}
-.box.on{background:var(--green);border-color:var(--green)}
-.task b{display:block;font-weight:600}
-.task .tg{font:700 9.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.float{position:absolute;z-index:2;background:#fff;color:var(--ink);border-radius:14px;padding:10px 13px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;gap:9px;align-items:center}
-.float b{font-family:var(--font-display);font-size:16px;display:block;line-height:1.1}
-.float .dot{width:30px;height:30px;border-radius:9px;background:var(--mint);display:grid;place-items:center;flex:none}
-.f1{left:-14px;bottom:4px}
-.tabbar{display:flex;justify-content:space-around;font:600 10.5px var(--font-body);color:var(--muted);padding:6px 0 30px;border-top:1px solid #D2E1DA;margin-top:2px}
-.tabbar b{color:var(--green)}
-/* numbers band */
-.nums{background:var(--forest-2);color:var(--on-dark);padding-block:22px}
-.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.num{display:flex;gap:12px;align-items:center}
-.num b{font:800 34px var(--font-display);color:var(--ball);line-height:1}
-.num span{font-size:14px;color:var(--on-dark-muted);line-height:1.3}
-/* pain */
-.pain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pain .c{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
-.pain .ic{width:42px;height:42px;border-radius:12px;background:var(--forest);display:grid;place-items:center}
-.pain p{font-weight:600;font-size:16.5px;line-height:1.4}
-.turn{margin-top:22px;background:var(--forest);color:var(--on-dark);border-radius:20px;padding:22px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.turn p{font:700 19px/1.45 var(--font-display);max-width:46em}
-.turn p span{color:var(--ball)}
-/* why now */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.why .c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.why .k{font:800 13px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ball)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;position:relative}
-.steps .c{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
-.steps .c::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ball);color:var(--ball-ink);display:grid;place-items:center;font:800 18px var(--font-display);margin-bottom:4px}
-/* day preview */
-.day{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.day .panel{background:var(--forest) var(--paws);border-radius:26px;padding:22px}
-.day .screen{font-size:14.5px}
+.pickbox h2{font-size:22px;margin-bottom:14px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick{border-radius:22px;padding:12px 10px 14px;text-decoration:none;color:var(--ink);text-align:center;font-size:14px;line-height:1.3;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .15s}
+.pick:hover{transform:translateY(-4px) rotate(-1deg)}.pick:active{transform:translateY(3px)}
+.pick b{display:block;font:800 16px/1.2 var(--font-display);margin-bottom:2px}
+.art{display:block;aspect-ratio:1/1}.art svg{width:100%;height:100%;display:block}
+.pick .art{width:min(100%,128px);margin:0 auto 6px}
+/* round */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:56px;align-items:center}
+.phone{width:100%;max-width:330px;margin-inline:auto;border:9px solid #071F19;border-radius:40px;overflow:hidden;background:var(--forest);color:#fff;box-shadow:0 26px 50px rgba(12,59,48,.28)}
+.phone .scr{padding:22px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.phone .hud{display:flex;justify-content:space-between;font-size:13px;color:var(--on-dark-muted)}.phone .hud b{display:block;font:800 34px/1 var(--font-display);color:#fff}.phone .hud span:last-child{text-align:right}
+.phone .art{width:190px;margin-inline:auto}
+.phone .cue{background:#EEF9BE;color:var(--ink);border-radius:18px;padding:12px 14px;font:800 17px/1.3 var(--font-display);text-align:center}
+.phone .taps{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.phone .taps span{border-radius:20px;padding:20px 8px;text-align:center;font:800 18px/1.2 var(--font-display);background:var(--ball);color:var(--ball-ink)}.phone .taps span+span{background:#F0704F;color:#2B0B02}
+.phone .taps small{display:block;font:600 12px var(--font-body);margin-top:3px}
+.stepsl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;counter-reset:s}
+.stepsl li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:s}
+.stepsl li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--ball);display:grid;place-items:center;font:800 19px var(--font-display)}
+.stepsl h3{margin-bottom:3px}.stepsl p{color:var(--muted)}
+/* the puppy's room */
+.home{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:440/400;background:#A9DCC9}
+.home .room{position:absolute;inset:0;width:100%;height:100%}
+.home .pupart{position:absolute;left:50%;bottom:14px;width:230px;margin-left:-134px}.home .pupart svg{width:100%;height:auto;display:block;overflow:visible}
+.home .peek{position:absolute;right:-14px;bottom:-14px;width:120px}
+.home .bub{position:absolute;left:20px;top:18px;background:#fff;border-radius:18px;padding:11px 15px;font:700 16px/1.3 var(--font-display);box-shadow:0 4px 0 rgba(12,59,48,.18);max-width:250px}
+/* gremlins */
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.six a{border-radius:24px;padding:20px;text-decoration:none;color:var(--ink);display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+.six a:hover h3{text-decoration:underline}.six h3{font-size:20px;font-weight:800}.six p{font-size:15px;line-height:1.45;margin-top:3px}
+.helpnow{margin-top:18px;background:#F0704F;color:#2B0B02;border-radius:24px;padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.helpnow p{max-width:44em}.helpnow h3{font-size:22px;font-weight:800;margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){
+  .bob svg{animation:bob 3.2s ease-in-out infinite}.pick:nth-child(2n) svg{animation-delay:-1.1s}.pick:nth-child(3n) svg{animation-delay:-2s}
+  @keyframes bob{50%{transform:translateY(-5px) rotate(1.5deg)}}
+  .wag .tail{transform-box:fill-box;transform-origin:0 90%;animation:wag .5s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+  .wag .head{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 5s ease-in-out infinite}@keyframes tilt{0%,60%,100%{transform:none}70%,88%{transform:rotate(7deg)}}
+}
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .checks li{padding-left:34px;position:relative}
 .checks li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23D9F25B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.checks b{font-weight:700}
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.wkc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
-.wkc .n{font:800 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.wkc h3{font-size:16.5px}
-.wkc p{font-size:14px;color:var(--muted);line-height:1.45}
-.wkc.free{background:var(--forest);border-color:var(--forest);color:var(--on-dark)}
-.wkc.free .n{color:var(--ball)}
-.wkc.free p{color:var(--on-dark-muted)}
-.wkc.grad{background:var(--ball);border-color:var(--ball)}
-.wkc.grad .n,.wkc.grad p{color:var(--ball-ink)}
-.tag{position:absolute;top:12px;right:12px;font:700 11px var(--font-body);background:var(--ball);color:var(--ball-ink);border-radius:999px;padding:3px 9px}
-/* features */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.feat{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
-.feat .ic{width:40px;height:40px;flex:none;border-radius:11px;background:var(--mint);display:grid;place-items:center}
-.feat h3{font-size:16.5px;margin-bottom:3px}
-.feat p{font-size:14.5px;color:var(--muted);line-height:1.45}
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin-inline:auto}
 .plan{border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px}
@@ -183,7 +142,6 @@ nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16
 .plan .btn{width:100%}
 .plan .note{font-size:13.5px}
 .plan.full .note{color:var(--muted)}
-.ribbon{position:absolute;top:-14px;left:24px;background:var(--ball);color:var(--ball-ink);font:800 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
 .anchor{max-width:880px;margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .anchor > div{border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center}
 .anchor .a1{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
@@ -222,11 +180,9 @@ footer a{color:var(--on-dark)}
 /* mobile sticky bar */
 .sticky{display:none}
 @media (max-width:900px){
-  .hero .in,.day,.final .in{grid-template-columns:minmax(0,1fr)}
-  .stage{order:2;margin-top:6px}
-  .pain,.feats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .why,.steps{grid-template-columns:minmax(0,1fr)}
-  .nums .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .hero .in,.duo,.final .in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .duo .first{order:-1}
+  .six{grid-template-columns:repeat(2,minmax(0,1fr))}
   .links{display:none}
   .legal .cols{grid-template-columns:minmax(0,1fr)}
   .gl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -234,201 +190,127 @@ footer a{color:var(--on-dark)}
 @media (max-width:640px){
   section{padding-block:48px}
   .hero{padding-block:36px 52px}
-  .pain,.feats,.plans,.anchor,.gl{grid-template-columns:minmax(0,1fr)}
+  .six,.plans,.anchor,.gl{grid-template-columns:minmax(0,1fr)}
   .cta-row .btn{flex:1 1 100%}
-  .stage .b1{width:110px;height:110px;right:-24px}
-  .f1{left:-4px;bottom:0}
+  .picks{gap:9px}.pick{padding:8px 6px 11px;font-size:12.5px;border-radius:18px}.pick b{font-size:14px}
+  .home{aspect-ratio:auto;height:400px}
   .sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--forest);padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1)}
   .sticky .btn{flex:1;padding:12px 10px;font-size:15px;border-radius:12px}
   body{padding-bottom:72px}
   .nav-r .signin{display:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://trymypuppy.com/#organization", "name": "MyPuppy", "alternateName": "MyPuppy puppy training app", "url": "https://trymypuppy.com/", "logo": {"@type": "ImageObject", "url": "https://trymypuppy.com/assets/icon-512.png", "width": 512, "height": 512}, "description": "A 90-day puppy training program: 3 short tasks a day for biting, potty accidents and crying at night.", "publishingPrinciples": "https://trymypuppy.com/about/#standards"}, {"@type": "WebSite", "@id": "https://trymypuppy.com/#website", "name": "MyPuppy", "url": "https://trymypuppy.com/", "inLanguage": "en", "publisher": {"@id": "https://trymypuppy.com/#organization"}}, {"@type": "WebApplication", "@id": "https://trymypuppy.com/#app", "name": "MyPuppy", "url": "https://trymypuppy.com/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "description": "A 90-day puppy training program for puppies 8 to 16 weeks old: 3 short tasks a day, potty, biting and night trackers, a daily coach message and weekly check-ins.", "publisher": {"@id": "https://trymypuppy.com/#organization"}, "offers": [{"@type": "Offer", "name": "90-Day Pass", "price": "29.00", "priceCurrency": "USD", "url": "https://noumanibad.gumroad.com/l/mypuppy", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "3-day free trial", "price": "0", "priceCurrency": "USD", "url": "https://trymypuppy.com/app/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://trymypuppy.com/#organization", "name": "MyPuppy", "alternateName": "MyPuppy puppy training app", "url": "https://trymypuppy.com/", "logo": {"@type": "ImageObject", "url": "https://trymypuppy.com/assets/icon-512.png", "width": 512, "height": 512}, "description": "A puppy training program played in short rounds, for biting, potty accidents, crate training, crying at night, chewing and jumping up.", "publishingPrinciples": "https://trymypuppy.com/about/#standards"}, {"@type": "WebSite", "@id": "https://trymypuppy.com/#website", "name": "MyPuppy", "url": "https://trymypuppy.com/", "inLanguage": "en", "publisher": {"@id": "https://trymypuppy.com/#organization"}}, {"@type": "WebApplication", "@id": "https://trymypuppy.com/#app", "name": "MyPuppy", "url": "https://trymypuppy.com/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any (web browser)", "description": "A puppy training program played in short rounds. Six common puppy problems are characters called gremlins; owners tame them with reward-based practice, a potty clock, a crate timer, a bedtime routine and step-by-step help.", "publisher": {"@id": "https://trymypuppy.com/#organization"}, "offers": [{"@type": "Offer", "name": "Full access", "price": "29.00", "priceCurrency": "USD", "url": "https://noumanibad.gumroad.com/l/mypuppy", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "3-day free trial", "price": "0", "priceCurrency": "USD", "url": "https://trymypuppy.com/app/"}]}]}</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
-<div class="strip">Puppies learn fastest before 16 weeks. <a href="app/">Start your 3 free days today</a></div>
-
 <nav class="top" aria-label="Main"><div class="in">
   <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="32" height="32">MyPuppy</a>
-  <div class="links"><a href="#how">How it works</a><a href="/guides/">Guides</a><a href="#plan">The 90 days</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-  <div class="nav-r"><a class="btn btn-ghost-dark signin" href="app/">Sign in</a><a class="btn btn-ball" href="app/">Start free</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#gremlins">The gremlins</a><a href="/guides/">Guides</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="nav-r"><a class="btn btn-ghost-dark signin" href="/app/">Sign in</a><a class="btn btn-ball" href="/app/">Start free</a></div>
 </div></nav>
 
 <main>
 <!-- HERO -->
 <section class="hero dark"><div class="in">
   <div class="copy">
-    <p class="eyebrow">For new puppies, 8 to 16 weeks old</p>
-    <h1>Stop the biting, the accidents and the <em>3am crying.</em></h1>
-    <p class="lead">MyPuppy gives you <b>3 short tasks every day</b>, built for your puppy's age and the problems you're facing. <b>10 to 15 minutes a day, for 90 days.</b> Rewards only, never punishment.</p>
+    <h1>Tame your puppy's worst habit, <em>a few minutes a day.</em></h1>
+    <p class="lead">Biting, puddles, 3am crying: every puppy brings home a few gremlins. Play one short training round a day with your puppy and watch the gremlins fall asleep, one by one.</p>
     <div class="cta-row">
-      <a class="btn btn-ball" href="app/">Start 3 days free</a>
-      <a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get the full plan <small>· $29</small></a>
+      <a class="btn btn-ball" href="/app/">Play your first round free</a>
+      <a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get everything <small>· $29 once</small></a>
     </div>
-    <ul class="ticks"><li>No card for the trial</li><li>One payment, no subscription</li><li>7-day refund</li></ul>
+    <ul class="ticks"><li>First round needs no account</li><li>3 training days free, no card</li><li>Rewards only, never punishment</li></ul>
   </div>
-  <div class="stage" aria-hidden="true">
-    <span class="ballshape b1"></span><span class="ballshape b2"></span>
-    <div class="phone"><div class="screen">
-      <div class="row"><div><div class="wk">Week 2 · Potty and crate</div><div class="name">Luna</div></div><span class="pill">Day 12 of 90</span></div>
-      <div class="bar"><i></i></div>
-      <div class="coach"><span class="av">C</span><div class="bubble"><div class="meta">Your coach · Day 12</div>Same potty spot, same words, same routine for Luna today.</div></div>
-      <div class="tasks">
-        <div class="task"><span class="box on"></span><span><span class="tg">Week 2</span><b>Door closed, you nearby</b>1 to 2 minutes with the crate door shut while you sit close.</span></div>
-        <div class="task"><span class="box on"></span><span><span class="tg">Week 2</span><b>Reward calm</b>Drop a treat between her paws when she lies down.</span></div>
-        <div class="task"><span class="box"></span><span><span class="tg">Your focus</span><b>Biting</b>Teeth on skin: play pauses for 10 seconds.</span></div>
-      </div>
-      <div class="tabbar"><b>Today</b><span>Track</span><span>Plan</span><span>Help</span></div>
-    </div></div>
-    <div class="float f1"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Every 3 hrs</b>potty timing at 10 weeks</span></div>
-  </div>
+  <div class="pickbox"><h2>Who's causing trouble at your house?</h2><div class="picks"><a class="pick" style="background:#F7C9B9" href="/app/?g=shark"><span class="art bob" data-g="shark"></span><b>Land Shark</b>Biting</a><a class="pick" style="background:#BFDFF2" href="/app/?g=puddle"><span class="art bob" data-g="puddle"></span><b>Puddle Bandit</b>Potty accidents</a><a class="pick" style="background:#E3DAF6" href="/app/?g=howler"><span class="art bob" data-g="howler"></span><b>Midnight Howler</b>Crying at night</a><a class="pick" style="background:#C7E7C6" href="/app/?g=escape"><span class="art bob" data-g="escape"></span><b>Escape Artist</b>Hates the crate</a><a class="pick" style="background:#D9EFC6" href="/app/?g=sock"><span class="art bob" data-g="sock"></span><b>Sock Thief</b>Chewing and stealing</a><a class="pick" style="background:#FBE2BC" href="/app/?g=kanga"><span class="art bob" data-g="kanga"></span><b>Kangaroo</b>Jumping up</a></div></div>
 </div></section>
 
-<!-- NUMBERS -->
-<div class="nums"><div class="in">
-  <div class="num"><b>90</b><span>days of daily tasks, one step at a time</span></div>
-  <div class="num"><b>13</b><span>weekly stages, from settling in to graduation</span></div>
-  <div class="num"><b>8</b><span>problem tracks, from biting to leash pulling</span></div>
-  <div class="num"><b>4</b><span>trackers: potty, biting, nights and crate time</span></div>
-</div></div>
-
-<!-- PAIN -->
-<section><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--green)">Sound familiar?</p><h2>The first weeks with a puppy are hard.</h2></div>
-  <div class="pain">
-    <div class="c"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9F25B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l2.5 5L9 9l3 6 3-6 2.5 5L20 9"/></svg></span><p>Needle teeth on your hands, ankles and sleeves.</p></div>
-    <div class="c"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9F25B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><p>A puddle on the floor an hour after the last trip outside.</p></div>
-    <div class="c"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9F25B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><p>Crying in the crate at 2am. Then again at 4.</p></div>
-    <div class="c"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9F25B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4.5 2.5-4.5 2.5z"/></svg></span><p>Ten videos, ten different answers, and no plan for today.</p></div>
-  </div>
-  <div class="turn"><p>Your puppy isn't being bad. Nobody has shown them what to do yet. <span>MyPuppy shows them, one small step a day.</span></p><a class="btn btn-ball" href="app/">Start 3 days free</a></div>
-</div></section>
-
-<!-- WHY NOW -->
-<section class="dark"><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--ball)">Why start this week</p><h2>The first weeks shape the dog you live with for years.</h2></div>
-  <div class="why">
-    <div class="c"><span class="k">The window is short</span><h3>Most open before 14 to 16 weeks</h3><p class="muted">Puppies accept new people, sounds and places most easily in their first few months. After that, new things take longer to feel safe. <a href="/puppy-socialization/" style="color:var(--ball)">Puppy socialization guide</a></p></div>
-    <div class="c"><span class="k">Habits form daily</span><h3>Every day teaches something</h3><p class="muted">Each accident indoors teaches that inside is fine. Each calm night teaches that the crate is safe. A plan decides which lesson sticks.</p></div>
-    <div class="c"><span class="k">Short beats long</span><h3>10 minutes today beats 2 hours on Sunday</h3><p class="muted">Puppies learn in short, repeated sessions. That's why MyPuppy gives you a few small tasks every day, not a weekend course.</p></div>
-  </div>
-</div></section>
-
-<!-- HOW -->
-<section class="light" id="how"><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--green)">How it works</p><h2>Set up in 2 minutes. Start Day 1 today.</h2></div>
-  <div class="steps">
-    <div class="c"><h3>Tell us about your puppy</h3><p class="muted">Name, age, size, gender, the problems you're facing and the story of how you met. The plan is built from your answers.</p></div>
-    <div class="c"><h3>Do today's tasks</h3><p class="muted">3 tasks a day plus 1 for your biggest problem. Each one has clear steps and takes about 5 minutes.</p></div>
-    <div class="c"><h3>Track it and move forward</h3><p class="muted">Log potty trips, biting and nights. The next day opens when you finish today, so a missed day never skips a lesson.</p></div>
-  </div>
-</div></section>
-
-<!-- A DAY -->
-<section><div class="in day">
+<!-- A ROUND -->
+<section id="how"><div class="in duo">
   <div class="stack">
-    <p class="eyebrow" style="color:var(--green)">See it before you start</p>
-    <h2>This is Day 1 for a 10-week-old.</h2>
-    <p class="muted">No theory to read first. You open the app and know exactly what to do in the next 10 minutes.</p>
-    <ul class="checks">
-      <li><b>A message from your coach</b> that uses your puppy's name and fits the day.</li>
-      <li><b>3 tasks with clear steps,</b> changing week by week across 13 stages.</li>
-      <li><b>A focus task</b> for the problem you picked: biting, potty, crying, chewing, jumping, pulling, shyness or energy.</li>
-      <li><b>Potty timing for your puppy's age,</b> updated as they grow.</li>
-    </ul>
-    <div class="cta-row" style="margin-top:6px"><a class="btn btn-forest" href="app/">Start Day 1 free</a></div>
+    <h2>Real training that plays like a game.</h2>
+    <p class="muted">Your puppy does the learning on the floor. Your phone keeps the timing, so you always know what to do next.</p>
+    <ol class="stepsl">
+      <li><div><h3>Pick a gremlin</h3><p>The gremlin is the habit. Your puppy is on your team.</p></div></li>
+      <li><div><h3>Play a round together</h3><p>Teeth on the toy? Tap Good. Teeth on skin? Tap Ouch, and play stops for 10 seconds.</p></div></li>
+      <li><div><h3>Watch it get sleepy</h3><p>Every day of practice moves the meter. About a month of short rounds takes a gremlin from wild to snoring.</p></div></li>
+    </ol>
+    <div class="cta-row" style="margin-top:8px"><a class="btn btn-forest" href="/app/?g=shark">Take on the Land Shark</a></div>
   </div>
-  <div class="panel"><div class="screen">
-    <div class="row"><div><div class="wk">Week 1 · Settle in</div><div class="name">Max</div></div><span class="pill">Day 1 of 90</span></div>
-    <div class="coach"><span class="av">C</span><div class="bubble"><div class="meta">Your coach · Day 1</div>Welcome. Today is Day 1 with Max. Keep things calm and simple: a few small tasks and lots of naps.</div></div>
-    <div class="tasks">
-      <div class="task"><span class="box"></span><span><span class="tg">Week 1</span><b>Name game</b>Say Max's name once in a happy voice. When he looks at you, give a treat. Repeat 10 times.</span></div>
-      <div class="task"><span class="box"></span><span><span class="tg">Week 1</span><b>Crate as a happy place</b>Toss treats into the open crate. Let Max walk in and out freely.</span></div>
-      <div class="task"><span class="box"></span><span><span class="tg">Week 1</span><b>Two calm naps</b>Give Max two naps today in a quiet spot. Tired puppies bite more.</span></div>
-      <div class="task"><span class="box"></span><span><span class="tg">Your focus</span><b>Biting</b>Teeth on skin means play pauses for 10 seconds, then offer a chew.</span></div>
-    </div>
+  <div class="phone" aria-hidden="true"><div class="scr">
+    <div class="hud"><span><b>7</b>toy bites</span><span><b>38</b>seconds left</span></div>
+    <span class="art bob" data-g="shark" data-mood="hit"></span>
+    <div class="cue">Luna grabs the toy!</div>
+    <div class="taps"><span>Good!<small>Teeth on the toy</small></span><span>Ouch<small>Teeth on skin</small></span></div>
   </div></div>
 </div></section>
 
-<!-- ROADMAP -->
-<section class="light" id="plan"><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--green)">The 90-day plan</p><h2>13 stages. Each one builds on the last.</h2><p class="muted">Here is everything your puppy works through, week by week.</p></div>
-  <div class="road">
-    <div class="wkc free"><span class="tag">Days 1–3 free</span><span class="n">Week 1</span><h3>Settle in</h3><p>Name game, potty schedule, crate as a happy place.</p></div>
-    <div class="wkc"><span class="n">Week 2</span><h3>Potty and crate routine</h3><p>Fewer accidents, calmer nights, play pauses for biting.</p></div>
-    <div class="wkc"><span class="n">Week 3</span><h3>First skills</h3><p>Sit, hand target, new sounds and surfaces.</p></div>
-    <div class="wkc"><span class="n">Week 4</span><h3>Short alone time</h3><p>Out of sight for 30 seconds, boring departures, down.</p></div>
-    <div class="wkc"><span class="n">Week 5</span><h3>Leash and focus</h3><p>Follow me, leave it, sit before good things.</p></div>
-    <div class="wkc"><span class="n">Week 6</span><h3>Come and calm greetings</h3><p>Recall games, four paws on the floor, calm doorbell.</p></div>
-    <div class="wkc"><span class="n">Week 7</span><h3>Stay and handling</h3><p>First stays, vet check practice, nail touch.</p></div>
-    <div class="wkc"><span class="n">Week 8</span><h3>Settle on a mat</h3><p>A place to relax anywhere, trade instead of chase.</p></div>
-    <div class="wkc"><span class="n">Week 9</span><h3>Patience</h3><p>Wait at the door, wait for the bowl, tug with rules.</p></div>
-    <div class="wkc"><span class="n">Week 10</span><h3>Outside and distractions</h3><p>Loose leash outside, long-line recall.</p></div>
-    <div class="wkc"><span class="n">Week 11</span><h3>Practice everywhere</h3><p>Skills in new rooms, with distractions.</p></div>
-    <div class="wkc"><span class="n">Week 12</span><h3>Everyday manners</h3><p>Visitors, walks past distractions, family handling.</p></div>
-    <div class="wkc grad"><span class="n">Week 13</span><h3>Graduation</h3><p>Show-off session and a certificate with Day 1 and Day 90 photos.</p></div>
+<!-- HOME -->
+<section class="light"><div class="in duo">
+  <div class="home first" aria-hidden="true"><div id="room"></div><div class="bub">I was good for four whole minutes. Did you see?</div><div class="pupart wag" id="pup"></div><span class="art peek" data-g="howler" data-mood="grumpy"></span></div>
+  <div class="stack">
+    <h2>Your puppy lives here too.</h2>
+    <p class="muted">Pick their coat and ears, then give them a pat or throw the ball. Every gremlin you tame together gets its portrait on the wall.</p>
+    <ul class="checks">
+      <li><b>Miss a day, lose nothing.</b> Four days is a good week. No streak to break.</li>
+      <li><b>Rounds that fit.</b> Too wild today? The next one is shorter. Too easy? It's longer.</li>
+      <li><b>Numbers you can see.</b> Count bites, accidents and wake-ups, and see them change over two weeks.</li>
+      <li><b>A puppy card to share,</b> with their photo and a fresh title.</li>
+    </ul>
   </div>
 </div></section>
 
-<!-- FEATURES -->
-<section><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--green)">What's inside</p><h2>Everything you need for the first 90 days, in one place.</h2></div>
-  <div class="feats">
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3>Daily coach message</h3><p>Written for your day, using your puppy's name.</p></div></div>
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Potty tracker</h3><p>Log trips and see the hour accidents happen most.</p></div></div>
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><h3>Biting and night trackers</h3><p>7-day charts show whether things are getting better.</p></div></div>
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3>Weekly check-in</h3><p>3 quick questions that shape next week's focus.</p></div></div>
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></span><div><h3>Never skip a lesson</h3><p>Miss a day and you pick up where you left off.</p></div></div>
-    <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><div><h3>Graduation certificate</h3><p>Day 1 and Day 90 photos side by side, ready to share.</p></div></div>
-  </div>
+<!-- GREMLINS -->
+<section id="gremlins"><div class="in">
+  <div class="head"><h2>Six gremlins. Four levels each.</h2><p class="muted">Each one has its own kind of practice. Start with whichever is loudest.</p></div>
+  <div class="six"><a style="background:#F7C9B9" href="/app/?g=shark"><span class="art" data-g="shark" data-mood="grumpy"></span><span><h3>Land Shark</h3><p><strong>Biting.</strong> Lives in your puppy's mouth. Toys feed it, skin bores it.</p></span></a><a style="background:#BFDFF2" href="/app/?g=puddle"><span class="art" data-g="puddle" data-mood="smug"></span><span><h3>Puddle Bandit</h3><p><strong>Potty accidents.</strong> Strikes between trips. A potty clock set to your puppy's age beats it.</p></span></a><a style="background:#E3DAF6" href="/app/?g=howler"><span class="art" data-g="howler" data-mood="grumpy"></span><span><h3>Midnight Howler</h3><p><strong>Crying at night.</strong> Hates a boring bedtime. Five calm steps, every evening.</p></span></a><a style="background:#C7E7C6" href="/app/?g=escape"><span class="art" data-g="escape" data-mood="smug"></span><span><h3>Escape Artist</h3><p><strong>Hates the crate.</strong> Loses when the door opens before anyone asks.</p></span></a><a style="background:#D9EFC6" href="/app/?g=sock"><span class="art" data-g="sock" data-mood="smug"></span><span><h3>Sock Thief</h3><p><strong>Chewing and stealing.</strong> Will trade anything for a better offer.</p></span></a><a style="background:#FBE2BC" href="/app/?g=kanga"><span class="art" data-g="kanga" data-mood="calm"></span><span><h3>Kangaroo</h3><p><strong>Jumping up.</strong> Four paws on the floor gets all the attention.</p></span></a></div>
+  <div class="helpnow"><div><h3>Teeth in your ankle right now?</h3><p>Tap <b>Help me now</b> anywhere in the app for the few steps that calm things down. It's always free, and at night the screen stays dark.</p></div><a class="btn btn-forest" href="/app/">Open the app</a></div>
 </div></section>
 
 <!-- PRICING -->
 <section class="dark" id="pricing"><div class="in">
-  <div class="head center"><p class="eyebrow" style="color:var(--ball)">Pricing</p><h2>Try it free, or start the full plan today.</h2><p class="muted">Both give you the same app. The trial covers Days 1 to 3. You can unlock the full plan any time, even on Day 1.</p></div>
+  <div class="head center"><h2>Start free. Pay once if it helps.</h2><p class="muted">The free days and the full version are the same app.</p></div>
   <div class="plans">
     <div class="plan trial">
-      <div class="stack" style="gap:6px"><h3>3-day free trial</h3><div class="price">$0</div></div>
-      <ul><li>Days 1 to 3 of the plan</li><li>All trackers and coach messages</li><li>No card needed</li><li>Unlock any day. Your progress stays.</li></ul>
-      <a class="btn btn-ghost-dark" href="app/">Start 3 days free</a>
-      <p class="note muted">After Day 3 the plan pauses until you unlock it.</p>
+      <div class="stack" style="gap:6px"><h3>Free</h3><div class="price">$0</div></div>
+      <ul><li>Your first round, no account needed</li><li>3 training days with one gremlin</li><li>Help me now, always</li><li>No card</li></ul>
+      <a class="btn btn-ghost-dark" href="/app/">Play your first round</a>
+      <p class="note muted">Only days you train on count. Your progress stays saved.</p>
     </div>
     <div class="plan full">
-      <span class="ribbon">Full plan</span>
-      <div class="stack" style="gap:6px"><h3>90-Day Pass</h3><div class="price">$29<small>once</small></div></div>
-      <ul><li>All 90 days and 13 stages</li><li>Every tracker, check-in and the certificate</li><li>One payment. No subscription.</li><li>7-day refund</li></ul>
-      <a class="btn btn-forest buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get the full plan · $29</a>
-      <p class="note">Pay with the email you'll use for MyPuppy and the full plan unlocks automatically. Checkout is on Gumroad.</p>
+      <div class="stack" style="gap:6px"><h3>Everything</h3><div class="price">$29<small>once</small></div></div>
+      <ul><li>All six gremlins, all four levels</li><li>Puppy school: eight one-minute skills</li><li>One payment. No subscription.</li><li>7-day refund</li></ul>
+      <a class="btn btn-forest buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get everything · $29</a>
+      <p class="note">Pay with the email you'll use for MyPuppy and it unlocks automatically. Checkout is on Gumroad.</p>
     </div>
   </div>
   <div class="anchor">
-    <div class="a1"><span class="seal">$10<br><small style="font-size:9px">/week</small></span><p class="small">Some puppy-training apps bill around $10 every week. MyPuppy is <b style="color:#fff">$29 once</b> for all 90 days.</p></div>
+    <div class="a1"><span class="seal">$10<br><small style="font-size:9px">/week</small></span><p class="small">Some puppy-training apps bill around $10 every week. MyPuppy is <b style="color:#fff">$29 once</b>.</p></div>
     <div class="a2"><span class="seal">7<br><small style="font-size:9px">days</small></span><p class="small"><b>7-day refund.</b> If it isn't right for you, email us within 7 days and get your money back in full.</p></div>
   </div>
 </div></section>
 
 <!-- GUIDES -->
 <section id="guides"><div class="in">
-  <div class="head"><p class="eyebrow" style="color:var(--green)">Free puppy training guides</p><h2>Stuck on one problem? Start here.</h2><p class="muted">Step-by-step guides for the problems new owners search for most. Same reward-based methods as the app.</p></div>
-  <div class="gl"><a href="/potty-training-puppy/"><b>How to potty train a puppy</b>Schedule by age, accidents and nights.</a><a href="/crate-training-puppy/"><b>Crate training a puppy</b>Step by step, first night and crate crying.</a><a href="/puppy-crying-at-night/"><b>Puppy crying at night</b>The first night plan and a bedtime routine.</a><a href="/stop-puppy-biting/"><b>How to stop puppy biting</b>The play-pause method for hands and feet.</a><a href="/puppy-training-schedule/"><b>Puppy training schedule</b>A daily routine, with a sample day.</a><a href="/puppy-obedience-training/"><b>Puppy obedience training</b>Sit, stay, come, leave it and leash walking.</a><a href="/puppy-socialization/"><b>Puppy socialization checklist</b>What to do before 16 weeks.</a><a href="/puppy-training-by-age/"><b>Puppy training by age</b>8 weeks to 6 months.</a><a href="/90-day-puppy-training-plan/"><b>90-day puppy training plan</b>The 13 weekly stages, week by week.</a></div>
+  <div class="head"><h2>Free puppy training guides</h2><p class="muted">Step-by-step guides for the problems new owners search for most. Same reward-based methods as the app.</p></div>
+  <div class="gl"><a href="/potty-training-puppy/"><b>How to potty train a puppy</b>Schedule by age, accidents and nights.</a><a href="/crate-training-puppy/"><b>Crate training a puppy</b>Step by step, first night and crate crying.</a><a href="/puppy-crying-at-night/"><b>Puppy crying at night</b>The first night plan and a bedtime routine.</a><a href="/stop-puppy-biting/"><b>How to stop puppy biting</b>The play-pause method for hands and feet.</a><a href="/puppy-training-schedule/"><b>Puppy training schedule</b>A daily routine, with a sample day.</a><a href="/puppy-obedience-training/"><b>Puppy obedience training</b>Sit, stay, come, leave it and leash walking.</a><a href="/puppy-socialization/"><b>Puppy socialization checklist</b>What to do before 16 weeks.</a><a href="/puppy-training-by-age/"><b>Puppy training by age</b>8 weeks to 6 months.</a><a href="/90-day-puppy-training-plan/"><b>90-day puppy training plan</b>What to teach, week by week.</a></div>
   <p class="gl-more gl-ages">Puppy schedule by age: <a href="/8-week-old-puppy-schedule/">8 weeks</a> · <a href="/10-week-old-puppy-schedule/">10 weeks</a> · <a href="/12-week-old-puppy-schedule/">12 weeks</a> · <a href="/4-month-old-puppy-schedule/">4 months</a> · <a href="/5-month-old-puppy-schedule/">5 months</a> · <a href="/6-month-old-puppy-schedule/">6 months</a> · <a href="/printable-puppy-schedule/">Printable schedule</a></p>
   <p class="gl-more"><a href="/guides/">How to train a puppy: the complete beginner's guide →</a></p>
 </div></section>
 
 <!-- FAQ -->
 <section class="light" id="faq"><div class="in">
-  <div class="head center"><p class="eyebrow" style="color:var(--green)">Questions</p><h2>Before you start</h2></div>
+  <div class="head center"><h2>Questions before you start</h2></div>
   <div class="faq">
-    <details><summary>Can I buy now instead of trying it first?</summary><p>Yes. Get the full plan, then create your MyPuppy account with the same email you paid with. It unlocks automatically.</p></details>
-    <details><summary>Can I unlock the full plan during my free trial?</summary><p>Yes, on any day. Tap "Unlock now" in the app. Your progress carries on and the plan continues after Day 3 with no pause.</p></details>
-    <details><summary>What happens after Day 3 if I don't pay?</summary><p>The plan pauses at Day 3. Your puppy's details and progress stay saved, and you can unlock it whenever you're ready.</p></details>
-    <details><summary>Which email should I pay with?</summary><p>The one you use for your MyPuppy account. That's how we match your payment to your puppy's plan.</p></details>
-    <details><summary>What age is this for?</summary><p>Puppies aged 8 to 16 weeks who have just come home. It still works for older puppies, but some early tasks will feel easy. See <a href="/puppy-training-by-age/">puppy training by age</a>.</p></details>
-    <details><summary>What training method does it use?</summary><p>Reward-based training only: treats, praise and play. No punishment, no shock or prong collars.</p></details>
-    <details><summary>What if I miss a day?</summary><p>Nothing is lost. The plan only moves forward when you complete a day, and your coach picks up where you left off.</p></details>
+    <details><summary>Is this a game or real training?</summary><p>Real training. Each round is standard reward-based practice, such as swapping skin for a toy or building calm crate time, with a timer, a score and a silly character to keep you coming back. Your puppy does the practice with you, away from the screen.</p></details>
+    <details><summary>Where do the methods come from?</summary><p>We check them against published guidance from veterinary and animal welfare organisations such as the ASPCA and AVSAB. See <a href="/about/#sources">our sources</a>. Rewards only: no punishment, no shock or prong collars.</p></details>
+    <details><summary>How long does it take?</summary><p>A round takes about a minute, and one round a day is enough. Practising most days, a gremlin takes about a month to go from wild to asleep. Every puppy is different, so real habits can take more or less time than the meter.</p></details>
+    <details><summary>What age is this for?</summary><p>Puppies from 8 weeks to about 6 months. The potty clock changes with their age. See <a href="/puppy-training-by-age/">puppy training by age</a>.</p></details>
+    <details><summary>My puppy isn't home yet. Can I still try it?</summary><p>Yes. Try a pretend round: the app plays the puppy, and you learn when to say Good and when to stop.</p></details>
+    <details><summary>What if I miss a day?</summary><p>Nothing resets. Four days is a good week, and you carry on where you left off.</p></details>
+    <details><summary>What happens after the 3 free days?</summary><p>New rounds pause until you unlock everything for $29. Your progress stays saved and Help me now keeps working.</p></details>
+    <details><summary>Can I buy now instead of trying it first?</summary><p>Yes. Pay on Gumroad, then create your MyPuppy account with the same email. It unlocks automatically.</p></details>
     <details><summary>Do I need to install anything?</summary><p>No. MyPuppy runs in your phone or computer browser. Sign in and your progress is there on any device.</p></details>
     <details><summary>Does this replace a vet or a trainer?</summary><p>No. MyPuppy gives general training guidance. For health problems see your vet, and for aggression or severe anxiety see a certified trainer or vet behaviourist. The app tells you when.</p></details>
     <details><summary>How do refunds work?</summary><p>Email noumanibad@gmail.com within 7 days of purchase and we refund you in full.</p></details>
@@ -437,8 +319,8 @@ footer a{color:var(--on-dark)}
 
 <!-- FINAL -->
 <section class="dark final"><div class="in">
-  <div class="stack"><h2>Day 1 can start <span>tonight.</span></h2><p class="muted">Set up your puppy in 2 minutes and get today's 3 tasks.</p></div>
-  <div class="cta-row"><a class="btn btn-ball" href="app/">Start 3 days free</a><a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get the full plan · $29</a></div>
+  <div class="stack"><h2>One round. <span>One minute.</span></h2><p class="muted">Grab a toy, call your puppy and see who wins.</p></div>
+  <div class="cta-row"><a class="btn btn-ball" href="/app/">Play your first round free</a><a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Get everything · $29</a></div>
 </div></section>
 
 <!-- LEGAL -->
@@ -447,14 +329,14 @@ footer a{color:var(--on-dark)}
   <div class="cols">
     <div><h3>Terms of use</h3><p>MyPuppy gives general, reward-based puppy training guidance. It is not veterinary or behavioural advice and does not replace a vet or a certified trainer. Every puppy is different, so we do not guarantee specific results. You are responsible for your puppy's safety during training. One purchase covers one household.</p></div>
     <div><h3>Refund policy</h3><p>If MyPuppy is not right for you, ask for a refund within 7 days of purchase and we will refund you in full. Contact: noumanibad@gmail.com.</p></div>
-    <div><h3>Privacy</h3><p>We store what you enter: your email, your first name, your puppy's details and story, photos you add, and your tracking logs. We use this only to run your plan and send your account emails. We also count page visits and button clicks, with a random visitor ID kept in your browser, to see which pages and links work. No cookies or third-party trackers. We do not sell any of it. Payments are handled by Gumroad; we never see your card details. To delete your account and data, email noumanibad@gmail.com.</p></div>
+    <div><h3>Privacy</h3><p>We store what you enter: your email, your puppy's name, age and look, photos you add, and your training scores. We use this only to run the app and send your account emails. We also count page visits and button clicks, with a random visitor ID kept in your browser, to see which pages and links work. No cookies or third-party trackers. We do not sell any of it. Payments are handled by Gumroad; we never see your card details. To delete your account and data, email noumanibad@gmail.com.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="in"><span>© MyPuppy · trymypuppy.com</span><span><a href="/about/">About MyPuppy</a> · <a href="#terms">Terms, refunds and privacy</a> · noumanibad@gmail.com</span><nav class="fguides" aria-label="Guides"><a href="/guides/">Puppy training guide</a><a href="/potty-training-puppy/">How to potty train a puppy</a><a href="/crate-training-puppy/">Crate training a puppy</a><a href="/stop-puppy-biting/">How to stop puppy biting</a><a href="/puppy-training-schedule/">Puppy training schedule</a><a href="/puppy-obedience-training/">Puppy obedience training</a><a href="/puppy-socialization/">Puppy socialization checklist</a><a href="/puppy-training-by-age/">Puppy training by age</a><a href="/90-day-puppy-training-plan/">90-day puppy training plan</a><a href="/new-puppy-checklist/">New puppy checklist</a><a href="/puppy-behavior-problems/">Puppy behavior problems</a><a href="/online-puppy-training/">Online puppy training</a></nav></div></footer>
 
-<div class="sticky"><a class="btn btn-ball" href="app/">Start free</a><a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Buy · $29</a></div>
+<div class="sticky"><a class="btn btn-ball" href="/app/">Start free</a><a class="btn btn-ghost-dark buy" href="https://noumanibad.gumroad.com/l/mypuppy?wanted=true">Buy · $29</a></div>
 
 <script>
 /* Affiliates arrive as trymypuppy.com/?a=<id>. Keep the id for the app and add it to every checkout link. */
@@ -464,6 +346,12 @@ footer a{color:var(--on-dark)}
   if(!ok(id))return;
   document.querySelectorAll('a.buy').forEach(function(a){a.href=a.href+'&a='+encodeURIComponent(id)});
 })();
+</script>
+<script src="/assets/art.js"></script>
+<script>
+document.querySelectorAll('[data-g]').forEach(function(e){e.innerHTML=Art.gremlin(e.dataset.g,e.dataset.mood||'wild','')});
+document.getElementById('room').outerHTML=Art.room(new Date().getHours(),['shark']);
+document.getElementById('pup').innerHTML=Art.puppy({coat:'golden',ears:'floppy',tamed:1});
 </script>
 <script src="/assets/track.js" defer></script>
 </body>

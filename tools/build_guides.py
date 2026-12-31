@@ -54,17 +54,28 @@ def toc(body):
 def words(body):
     return len(strip_tags(body).split())
 
-CTA_MID = """<aside class="cta-box">
-  <div><p class="cta-k">Turn this into a daily plan</p>
-  <p class="cta-t">MyPuppy gives you 3 short tasks a day for your puppy's age and problems, for 90 days.</p></div>
-  <div class="cta-b"><a class="btn btn-forest" href="/app/">Start 3 days free</a><a class="link" href="/90-day-puppy-training-plan/">See the 90-day plan</a></div>
+# The gremlin in the app that matches each guide, for the "practise this" links.
+GREMLIN = {"stop-puppy-biting": ("shark", "Tame the Land Shark", "Biting has a name: the Land Shark. Play a one-minute round with your puppy and a toy, and the app keeps the timing."),
+           "potty-training-puppy": ("puddle", "Start the potty clock", "MyPuppy's potty clock counts down to the next trip, based on your puppy's age, and gets longer as accidents stop."),
+           "crate-training-puppy": ("escape", "Start with 5 calm seconds", "MyPuppy times your crate practice, tells you when to open the door, and picks the next step for you."),
+           "puppy-crying-at-night": ("howler", "Start tonight's routine", "MyPuppy walks you through five calm steps at bedtime and tracks how often your puppy wakes you."),
+           "puppy-behavior-problems": (None, "Pick your gremlin", "MyPuppy turns each of these habits into a gremlin you tame with your puppy, one short round a day.")}
+ANY = (None, "Play a round free", "MyPuppy turns puppy training into short, playful rounds for biting, potty, crate time and more. A few minutes a day.")
+
+def cta_mid(slug):
+    g, label, text = GREMLIN.get(slug, ANY)
+    href = "/app/" + (f"?g={g}" if g else "")
+    return f"""<aside class="cta-box">
+  <div><p class="cta-k">Practise it with your puppy</p>
+  <p class="cta-t">{text}</p></div>
+  <div class="cta-b"><a class="btn btn-forest" href="{href}">{label}</a><a class="link" href="/#how">See how it works</a></div>
 </aside>"""
 
-def insert_mid_cta(body):
+def insert_mid_cta(body, slug):
     hs = [m.start() for m in re.finditer(r"<h2 ", body)]
     if len(hs) < 3:
-        return body + CTA_MID
-    return body[: hs[2]] + CTA_MID + "\n" + body[hs[2]:]
+        return body + cta_mid(slug)
+    return body[: hs[2]] + cta_mid(slug) + "\n" + body[hs[2]:]
 
 def render(p, pages, order):
     title = p["title"]
@@ -111,7 +122,7 @@ def render(p, pages, order):
         ld[0]["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in p["sources"]]
     ld_html = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     mins = max(3, round(words(p["body"]) / 230))
-    body = p["body"] if is_about else insert_mid_cta(p["body"])
+    body = p["body"] if is_about else insert_mid_cta(p["body"], p["slug"])
     hub_list = ""
     import datetime
     upd = datetime.date.fromisoformat(p["updated"]).strftime("%b %-d, %Y")
@@ -147,7 +158,7 @@ def render(p, pages, order):
 <body>
 <nav class="top" aria-label="Main"><div class="in">
   <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">MyPuppy</a>
-  <div class="links"><a href="/{HUB}/">Guides</a><a href="/90-day-puppy-training-plan/">90-day plan</a><a href="/#pricing">Pricing</a></div>
+  <div class="links"><a href="/{HUB}/">Guides</a><a href="/#gremlins">The gremlins</a><a href="/#pricing">Pricing</a></div>
   <a class="btn btn-ball sm" href="/app/">Start free</a>
 </div></nav>
 <header class="g-hero"><div class="in">
@@ -160,7 +171,7 @@ def render(p, pages, order):
 <div class="in g-wrap">
   <aside class="g-side">
     <div class="toc"><p class="toc-h">On this page</p><ol>{toc(p['body'])}{'<li><a href="#faq">Questions owners ask</a></li>' if p['faq'] else ''}</ol></div>
-    <div class="side-cta"><p><b>Get a plan for your puppy.</b> 3 short tasks a day, built for their age and problems.</p><a class="btn btn-ball" href="/app/">Start 3 days free</a></div>
+    <div class="side-cta"><p><b>Tame it, a few minutes a day.</b> Short training rounds to play with your puppy.</p><a class="btn btn-ball" href="/app/">Play a round free</a></div>
   </aside>
   <main class="g-main">
     <article class="g-body">
@@ -173,11 +184,11 @@ def render(p, pages, order):
   </main>
 </div>
 <section class="g-end"><div class="in">
-  <div><h2>Stop guessing what to train today.</h2><p>MyPuppy turns these guides into 3 short tasks a day for 90 days, matched to your puppy's age and problems. Try 3 days free, or get the full plan for $29 once.</p></div>
-  <div class="cta-row"><a class="btn btn-ball" href="/app/">Start 3 days free</a><a class="btn btn-ghost" href="/#pricing">See pricing</a></div>
+  <div><h2>Reading done. Now play a round.</h2><p>MyPuppy turns these methods into short training rounds you play with your puppy. The first round needs no account. 3 training days are free, then it's $29 once.</p></div>
+  <div class="cta-row"><a class="btn btn-ball" href="/app/">Play a round free</a><a class="btn btn-ghost" href="/#pricing">See pricing</a></div>
 </div></section>
 <footer class="g-foot"><div class="in">
-  <div><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="26" height="26">MyPuppy</a><p>A 90-day puppy training program: daily tasks, trackers and a coach for your new puppy.</p><p class="vet">General training guidance. It does not replace your vet or a certified trainer.</p></div>
+  <div><a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="26" height="26">MyPuppy</a><p>A puppy training program in short, playful rounds. Tame the biting, the puddles and the 3am crying.</p><p class="vet">General training guidance. It does not replace your vet or a certified trainer.</p></div>
   <div><p class="fh">Puppy training guides</p><ul>{footer_links}</ul></div>
   <div><p class="fh">MyPuppy</p><ul><li><a href="/">Puppy training program</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/about/">About MyPuppy</a></li><li><a href="/#terms">Terms, refunds and privacy</a></li><li><a href="/app/">Sign in</a></li></ul></div>
 </div></footer>

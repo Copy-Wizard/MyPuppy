@@ -17,6 +17,7 @@ for u, f in pages.items():
             if href[1:] and href[1:] not in ids[u]: errs.append(f"{u}: missing anchor {href}")
             continue
         path, _, frag = href.partition("#")
+        path = path.partition("?")[0]
         if not path.startswith("/"):
             path = "/" if path in ("", "./") else ("/" + path)
         if path.startswith(("/app/", "/assets/")):

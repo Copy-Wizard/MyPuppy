@@ -78,7 +78,7 @@ create index if not exists profiles_affiliate_idx on public.profiles (affiliate_
 create table if not exists public.site_events (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
-  event text not null check (event in ('view','click_trial','click_buy','signup')),
+  event text not null check (event in ('view','click_trial','click_buy','signup', 'play')),
   path text check (char_length(path) <= 200),
   ref_host text check (char_length(ref_host) <= 100),
   src text check (char_length(src) <= 60),

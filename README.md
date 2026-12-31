@@ -24,7 +24,8 @@ trymypuppy.com: the sales page, 12 puppy training guides and the MyPuppy app.
 | `tools/about.html` | Source for /about/ (built by `build_guides.py`); guide bylines link to it |
 | `tools/make_og_images.js` | Makes the social card images in `assets/og/` |
 | `<guide>/index.html` | Guide pages, built from `tools/guides/*.html` by `tools/build_guides.py` |
-| `app/index.html` | The app, built from `tools/prototype.html` by `tools/build_app.py` |
+| `app/` | The app: `app.js` (screens, rounds, accounts), `content.js` (gremlins, skills, quotes, help steps), `app.css` |
+| `assets/art.js` | Every character and the puppy's room, drawn in code. Used by the app and the sales page |
 | `config.js` | Supabase address and public key, Gumroad link |
 | `_headers` | Security headers |
 | `supabase/` | Database tables, rules and the payment function |
@@ -33,5 +34,5 @@ trymypuppy.com: the sales page, 12 puppy training guides and the MyPuppy app.
 ## Changing things
 
 - A guide: edit `tools/guides/<name>.html`, then run `python3 tools/build_guides.py`, `python3 tools/check_links.py` and `python3 tools/check_keywords.py`.
-- The app: edit `tools/build_app.py`, then run `python3 tools/build_app.py tools/prototype.html` and `node tools/test.mjs`.
+- The app: edit the files in `app/`, then run `node tools/test.mjs`. There is no build step. Words and quotes are all in `app/content.js`.
 - Refunds: Gumroad's ping fires on sales only. After a refund, set `unlocked` to false on the buyer's row in the `profiles` table.
